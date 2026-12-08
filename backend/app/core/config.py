@@ -1,0 +1,171 @@
+"""Centralized application configuration loaded from environment variables.
+
+This module defines every path, Gemini model ID, threshold file path,
+operational limit, and feature flag using Pydantic Settings so nothing is
+hardcoded across application modules.
+"""
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BACKEND_DIR = Path(__file__).resolve().parents[2]
+
+
+class Settings(BaseSettings):
+    """Runtime settings populated from environment variables and backend/.env."""
+
+    model_config = SettingsConfigDict(
+        env_file=BACKEND_DIR / ".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+        case_sensitive=False,
+    )
+
+    # Application & API server
+    app_name: str = Field(default="FinAudit", description="Service display name.")
+    app_version: str = Field(default="0.1.0", description="Semantic version exposed by /healthz.")
+    environment: str = Field(default="development", description="Runtime environment name.")
+    log_level: str = Field(default="INFO", description="Root JSON log level.")
+    api_host: str = Field(default="127.0.0.1", description="Bind host for Uvicorn.")
+    api_port: int = Field(default=8000, ge=1, le=65535, description="Bind port for Uvicorn.")
+    cors_origins: str = Field(
+        default="http://localhost:3000,http://127.0.0.1:3000",
+        description="Comma-separated list of allowed CORS origins.",
+    )
+
+    # Filesystem & storage paths
+    data_dir: Path = Field(
+        default=BACKEND_DIR / "data",
+        description="Base directory for local data files.",
+    )
+    config_dir: Path = Field(
+        default=BACKEND_DIR / "data" / "config",
+        description="Directory containing rule configuration and threshold files.",
+    )
+    policies_dir: Path = Field(
+        default=BACKEND_DIR / "data" / "policies",
+        description="Directory containing regulatory and internal policy documents.",
+    )
+    thresholds_file_path: Path = Field(
+        default=BACKEND_DIR / "data" / "config" / "thresholds.json",
+        description="Path to the compliance thresholds configuration file.",
+    )
+    purpose_codes_file_path: Path = Field(
+        default=BACKEND_DIR / "data" / "config" / "purpose_codes.json",
+        description="Path to the allowed remittance purpose codes lookup file.",
+    )
+    sanctions_list_path: Path = Field(
+        default=BACKEND_DIR / "data" / "config" / "sanctions_watchlist.json",
+        description="Path to the sanctions watchlist data file.",
+    )
+    sqlite_db_path: Path = Field(
+        default=BACKEND_DIR / "data" / "finaudit.db",
+        description="Path to the local SQLite database for transactions and audit logs.",
+    )
+    chroma_persist_dir: Path = Field(
+        default=BACKEND_DIR / "data" / "chroma_data",
+        description="Directory where Chroma vector embeddings are persisted.",
+    )
+
+    # Gemini API & model IDs (kept strictly in config)
+    gemini_api_key: str = Field(
+        default="",
+        description="Google Gemini API key; leave blank in version control.",
+    )
+    gemini_model_id: str = Field(
+        default="gemini-4-hydrogen",
+        description="Primary Gemini model ID for reasoning and audit synthesis.",
+    )
+    gemini_embedding_model_id: str = Field(
+        default="gemini-embedding-001",
+        description="Gemini embedding model ID for policy vector indexing.",
+    )
+    llm_timeout_seconds: float = Field(
+        default=30.0,
+        gt=0,
+        description="HTTP timeout in seconds for model inference calls.",
+    )
+    llm_max_retries: int = Field(
+        default=2,
+        ge=0,
+        description="Maximum retry attempts for transient model API errors.",
+    )
+
+    # Compliance limits & RAG parameters
+    annual_outward_limit_usd: float = Field(
+        default=250000.0,
+        gt=0,
+        description="Default annual outward remittance limit per customer in USD.",
+    )
+    structuring_lookback_days: int = Field(
+        default=7,
+        ge=1,
+        description="Lookback window in days when checking for split transactions.",
+    )
+    structuring_window_threshold_usd: float = Field(
+        default=10000.0,
+        gt=0,
+        description="Cumulative threshold in USD used to flag potential structuring.",
+    )
+    velocity_window_hours: int = Field(
+        default=24,
+        ge=1,
+        description="Rolling window in hours for transaction velocity checks.",
+    )
+    velocity_max_tx_count: int = Field(
+        default=5,
+        ge=1,
+        description="Maximum allowed transfers within the velocity window.",
+    )
+    fuzzy_match_threshold: float = Field(
+        default=0.85,
+        ge=0.0,
+        le=1.0,
+        description="Minimum similarity score (0-1) to trigger a fuzzy sanctions hit.",
+    )
+    rag_top_k: int = Field(
+        default=10,
+        ge=1,
+        description="Number of candidate chunks fetched per retriever before rank fusion.",
+    )
+    rag_rerank_top_n: int = Field(
+        default=4,
+        ge=1,
+        description="Number of top policy chunks retained after reranking.",
+    )
+    max_request_bytes: int = Field(
+        default=1_048_576,
+        ge=1024,
+        description="Maximum accepted HTTP request payload size in bytes.",
+    )
+
+    # Feature flags
+    enable_rag: bool = Field(
+        default=True,
+        description="Enable policy retrieval via the hybrid RAG worker.",
+    )
+    enable_sanctions_screening: bool = Field(
+        default=True,
+        description="Enable deterministic and fuzzy sanctions watchlist screening.",
+    )
+    enable_llm_agent: bool = Field(
+        default=True,
+        description="Enable LangGraph agent synthesis for flagged transactions.",
+    )
+    enable_hash_chain_audit: bool = Field(
+        default=True,
+        description="Enable SHA-256 hash-chain sealing for audit log entries.",
+    )
+    enable_mcp_tools: bool = Field(
+        default=False,
+        description="Enable external MCP tool adapters for the investigation agent.",
+    )
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Return a cached Settings instance for the current process."""
+    return Settings()

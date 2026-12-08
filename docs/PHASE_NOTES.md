@@ -1,0 +1,6 @@
+# FinAudit Phase Notes
+## Phase 0: Repository Initialization & Backend Skeleton
+- **What was built:** Initialized the `C:\dev\finAudit` repo layout (`backend/`, `web/`, `evals/`, `docs/`, `deploy/`), Python 3.13 `.venv` with pinned `requirements.txt`, `pydantic-settings` config (`app/core/config.py`) with `.env.example`, JSON logging (`app/core/logging.py`), FastAPI `/healthz` (`app/api/main.py`), CI workflow, `README.md`, and `docs/CONCEPTS.md`.
+- **How it works:** `Settings` loads every path, Gemini model ID, limit, and feature flag from environment variables via `pathlib.Path`; HTTP middleware binds a per-request `X-Request-ID` into a `ContextVar` so `JsonLogFormatter` tags every JSON log line before `/healthz` returns `status` and `version`.
+- **How to explain it out loud:** "Before writing any compliance or AI logic, we built the production skeleton: pinned Python 3.13 dependencies, one central typed settings file with zero hardcoded secrets or model names, structured JSON logs with request IDs, and a live `/healthz` API tested by `pytest`, `ruff`, and GitHub Actions."
+- **Verification:** `ruff check .` passed with 0 errors and `pytest` passed all 3 tests (`/healthz` + config/env parity).
