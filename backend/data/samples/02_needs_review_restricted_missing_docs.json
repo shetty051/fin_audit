@@ -1,0 +1,20 @@
+{
+  "request_id": "SYN-REQ-002",
+  "direction": "outward",
+  "customer": {
+    "id": "SYN-CUST-102",
+    "kyc_tier": 3,
+    "residency": "IN"
+  },
+  "beneficiary": {
+    "name": "Straits Global Asset Custody",
+    "country": "SG",
+    "is_new": false
+  },
+  "amount": "2520000.00",
+  "currency": "INR",
+  "purpose_code": "P-INVEST",
+  "documents": ["source_of_funds"],
+  "fy_to_date_usd": "40000.00",
+  "notes": "SYNTHETIC sample 2: restricted investment purpose missing brokerage_statement and tax_clearance."
+}

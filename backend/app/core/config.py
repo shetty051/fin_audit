@@ -5,6 +5,7 @@ operational limit, and feature flag using Pydantic Settings so nothing is
 hardcoded across application modules.
 """
 
+from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
@@ -50,16 +51,16 @@ class Settings(BaseSettings):
         description="Directory containing regulatory and internal policy documents.",
     )
     thresholds_file_path: Path = Field(
-        default=BACKEND_DIR / "data" / "config" / "thresholds.json",
-        description="Path to the compliance thresholds configuration file.",
+        default=BACKEND_DIR / "data" / "config" / "rules_v1.json",
+        description="Path to the versioned compliance rules and thresholds JSON file.",
     )
     purpose_codes_file_path: Path = Field(
         default=BACKEND_DIR / "data" / "config" / "purpose_codes.json",
-        description="Path to the allowed remittance purpose codes lookup file.",
+        description="Path to optional standalone purpose codes lookup file.",
     )
     sanctions_list_path: Path = Field(
-        default=BACKEND_DIR / "data" / "config" / "sanctions_watchlist.json",
-        description="Path to the sanctions watchlist data file.",
+        default=BACKEND_DIR / "data" / "sanctions_sample.csv",
+        description="Path to the sanctions watchlist CSV file.",
     )
     sqlite_db_path: Path = Field(
         default=BACKEND_DIR / "data" / "finaudit.db",
@@ -95,20 +96,24 @@ class Settings(BaseSettings):
     )
 
     # Compliance limits & RAG parameters
-    annual_outward_limit_usd: float = Field(
-        default=250000.0,
+    base_currency: str = Field(
+        default="INR",
+        description="System base currency code for normalization and tier thresholds.",
+    )
+    annual_limit_usd: Decimal = Field(
+        default=Decimal("250000.00"),
         gt=0,
-        description="Default annual outward remittance limit per customer in USD.",
+        description="Annual outward remittance limit per customer (USD-denominated rule).",
     )
     structuring_lookback_days: int = Field(
         default=7,
         ge=1,
         description="Lookback window in days when checking for split transactions.",
     )
-    structuring_window_threshold_usd: float = Field(
-        default=10000.0,
+    structuring_window_threshold_inr: Decimal = Field(
+        default=Decimal("850000.00"),
         gt=0,
-        description="Cumulative threshold in USD used to flag potential structuring.",
+        description="Cumulative threshold in INR used to flag potential structuring.",
     )
     velocity_window_hours: int = Field(
         default=24,
