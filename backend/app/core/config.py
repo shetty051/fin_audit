@@ -124,6 +124,16 @@ class Settings(BaseSettings):
         ge=0,
         description="Maximum retry attempts for transient model API errors.",
     )
+    llm_run_call_budget: int = Field(
+        default=6,
+        ge=1,
+        description="Maximum Gemini LLM calls allowed per agent run.",
+    )
+    agent_max_explain_retries: int = Field(
+        default=2,
+        ge=0,
+        description="Maximum validation-to-explain retry loops before template fallback.",
+    )
 
     # Compliance limits & RAG parameters
     base_currency: str = Field(
