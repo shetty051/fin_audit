@@ -1,0 +1,30 @@
+{"id": "Q01", "category": "exact", "query": "LIM-001 annual outward remittance limit USD", "expected_rule_id": "LIM-001"}
+{"id": "Q02", "category": "exact", "query": "PUR-001 P-INVEST brokerage_statement tax_clearance", "expected_rule_id": "PUR-001"}
+{"id": "Q03", "category": "exact", "query": "COR-001 high-risk corridors senior_compliance_signoff", "expected_rule_id": "COR-001"}
+{"id": "Q04", "category": "exact", "query": "SAN-001 RapidFuzz token-sort rejection threshold", "expected_rule_id": "SAN-001"}
+{"id": "Q05", "category": "exact", "query": "SAN-002 near-match sanctions manual review band", "expected_rule_id": "SAN-002"}
+{"id": "Q06", "category": "exact", "query": "KYC-001 KYC tier transaction caps in INR", "expected_rule_id": "KYC-001"}
+{"id": "Q07", "category": "exact", "query": "VEL-001 rolling window transaction velocity hours", "expected_rule_id": "VEL-001"}
+{"id": "Q08", "category": "exact", "query": "STR-001 split-transaction structuring lookback days", "expected_rule_id": "STR-001"}
+{"id": "Q09", "category": "exact", "query": "P-PROHIBITED-EXAMPLE P-CRYPTO automatic rejection", "expected_rule_id": "PUR-001"}
+{"id": "Q10", "category": "exact", "query": "beneficiary_relationship_check medium-risk corridor", "expected_rule_id": "COR-001"}
+{"id": "Q11", "category": "paraphrased", "query": "How much total foreign exchange can an individual remit abroad in one financial year?", "expected_rule_id": "LIM-001"}
+{"id": "Q12", "category": "paraphrased", "query": "Are inward transfers from overseas counted against the yearly dollar cap?", "expected_rule_id": "LIM-001"}
+{"id": "Q13", "category": "paraphrased", "query": "What documents must be attached for overseas university tuition payments?", "expected_rule_id": "PUR-001"}
+{"id": "Q14", "category": "paraphrased", "query": "What happens if an allowed remittance is missing mandatory supporting paperwork?", "expected_rule_id": "PUR-001"}
+{"id": "Q15", "category": "paraphrased", "query": "Which destination countries trigger enhanced due diligence before approval?", "expected_rule_id": "COR-001"}
+{"id": "Q16", "category": "paraphrased", "query": "How are diacritics and corporate suffixes like Pvt Ltd handled before watchlist scoring?", "expected_rule_id": "SAN-001"}
+{"id": "Q17", "category": "paraphrased", "query": "When does a fuzzy name hit route to a human analyst instead of automatic blocking?", "expected_rule_id": "SAN-002"}
+{"id": "Q18", "category": "paraphrased", "query": "What is the single-transaction rupee ceiling for a basic onboarding customer?", "expected_rule_id": "KYC-001"}
+{"id": "Q19", "category": "paraphrased", "query": "How many rapid transfers in one day can trigger a burst alert?", "expected_rule_id": "VEL-001"}
+{"id": "Q20", "category": "paraphrased", "query": "How does FinAudit catch someone breaking one big payment into smaller wires?", "expected_rule_id": "STR-001"}
+{"id": "Q21", "category": "paraphrased", "query": "How do you convert incoming currency amounts to rupees and dollars for utilization checks?", "expected_rule_id": "LIM-001"}
+{"id": "Q22", "category": "paraphrased", "query": "What checks apply when a customer upgrades identity verification to send two crore rupees?", "expected_rule_id": "KYC-001"}
+{"id": "Q23", "category": "tricky", "query": "What happens if the destination country code is missing from the corridor table?", "expected_rule_id": "COR-001"}
+{"id": "Q24", "category": "tricky", "query": "Beneficiary name has a minor spelling error and scores eighty on the watchlist check", "expected_rule_id": "SAN-002"}
+{"id": "Q25", "category": "tricky", "query": "Can an analyst override a watchlist rejection without sanctions officer signoff?", "expected_rule_id": "SAN-001"}
+{"id": "Q26", "category": "tricky", "query": "Customer sends multiple small wires over several days to stay under the review cap", "expected_rule_id": "STR-001"}
+{"id": "Q27", "category": "tricky", "query": "Account suddenly sends many transfers in a few hours across different countries and purposes", "expected_rule_id": "VEL-001"}
+{"id": "Q28", "category": "tricky", "query": "What happens when a customer sends an unrecognized or forbidden reason code?", "expected_rule_id": "PUR-001"}
+{"id": "Q29", "category": "tricky", "query": "How does an unlisted or unknown onboarding verification level behave?", "expected_rule_id": "KYC-001"}
+{"id": "Q30", "category": "tricky", "query": "Analyst checklist for checking passport and bank title on an intermediate fuzzy name alert", "expected_rule_id": "SAN-002"}

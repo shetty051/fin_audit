@@ -1,0 +1,6 @@
+<!-- SYNTHETIC POLICY TEMPLATE - FOR DEVELOPMENT AND TESTING ONLY -->
+# Customer KYC Tier Limits Policy
+
+## KYC-001 Customer KYC Tier Transaction Caps
+
+FinAudit enforces per-transaction rupee ceilings aligned with each customer's verified Know Your Customer onboarding level under configuration {{config_version}}. Before checking the customer's tier cap, every transfer amount—regardless of original currency—is converted into base currency {{base_currency}} using the dated reference FX table as of {{fx.table_date}}. Customers in the lowest verification tier are limited to {{kyc.tier_1_max_inr}} per individual transfer, intermediate-tier customers are capped at {{kyc.tier_2_max_inr}} per transfer, and fully verified top-tier customers may remit up to {{kyc.tier_3_max_inr}} in a single transaction. All tier boundaries are inclusive: an amount normalized to exactly the tier ceiling passes, whereas any amount strictly exceeding the applicable ceiling fails with {{risk_weights.KYC-001.fail}} risk points and causes an automatic rejection verdict. Unknown or unconfigured KYC tiers fail closed by default. Customers seeking to remit above their current tier cap must complete enhanced identity and source-of-funds verification before re-submitting.

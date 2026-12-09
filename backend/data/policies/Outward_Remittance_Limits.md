@@ -1,0 +1,6 @@
+<!-- SYNTHETIC POLICY TEMPLATE - FOR DEVELOPMENT AND TESTING ONLY -->
+# Outward Remittance Limits Policy
+
+## LIM-001 Annual Outward Remittance Limit
+
+All outward cross-border transfers processed in base currency {{base_currency}} are subject to an annual outward remittance ceiling denominated in US dollars at {{limit.annual_usd}} per financial year (approximately {{limit.annual_inr_equiv}} at the dated reference rate of {{fx.usd_to_inr}} per dollar as of {{fx.table_date}}). Before evaluating this rule, the engine normalizes incoming requests across supported currencies ({{fx.supported_currencies}}) into {{base_currency}} and derives the equivalent USD value using exact decimal arithmetic. The projected financial-year outward total equals the customer's cumulative year-to-date outward USD utilization plus the normalized USD value of the pending remittance. Transfers whose projected total stays at or below {{limit.annual_usd}} pass inclusively with remaining headroom reported to the analyst. Any outward transfer whose projected total strictly exceeds {{limit.annual_usd}} fails with a hard block, contributes {{risk_weights.LIM-001.fail}} risk points under configuration {{config_version}}, and forces an automatic rejection verdict. Inward remittances are exempt from this outward utilization cap.
