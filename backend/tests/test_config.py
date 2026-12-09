@@ -1,5 +1,6 @@
 """Unit tests for Pydantic Settings configuration loading and .env.example parity."""
 
+from decimal import Decimal
 from pathlib import Path
 
 from app.core.config import BACKEND_DIR, Settings
@@ -9,7 +10,9 @@ def test_config_loads_defaults_and_env_overrides(monkeypatch) -> None:
     """Settings loads documented Path/limit/flag defaults and honors env var overrides."""
     monkeypatch.setenv("ENVIRONMENT", "staging")
     monkeypatch.setenv("API_PORT", "9001")
-    monkeypatch.setenv("ANNUAL_OUTWARD_LIMIT_USD", "150000")
+    monkeypatch.setenv("BASE_CURRENCY", "INR")
+    monkeypatch.setenv("ANNUAL_LIMIT_USD", "150000.00")
+    monkeypatch.setenv("STRUCTURING_WINDOW_THRESHOLD_INR", "900000.00")
     monkeypatch.setenv("ENABLE_MCP_TOOLS", "true")
     monkeypatch.setenv("THRESHOLDS_FILE_PATH", str(BACKEND_DIR / "data" / "config" / "custom.json"))
 
@@ -17,7 +20,9 @@ def test_config_loads_defaults_and_env_overrides(monkeypatch) -> None:
 
     assert settings.environment == "staging"
     assert settings.api_port == 9001
-    assert settings.annual_outward_limit_usd == 150000.0
+    assert settings.base_currency == "INR"
+    assert settings.annual_limit_usd == Decimal("150000.00")
+    assert settings.structuring_window_threshold_inr == Decimal("900000.00")
     assert settings.enable_mcp_tools is True
     assert isinstance(settings.thresholds_file_path, Path)
     assert settings.thresholds_file_path.name == "custom.json"

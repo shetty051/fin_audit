@@ -4,11 +4,11 @@ A plain-English reference for the compliance, retrieval, and agentic auditing te
 
 ## 1. Remittance
 A remittance is a transfer of money sent by a person or business to a recipient, usually across international borders. Regulated institutions must verify the sender, the recipient, the amount, and the stated reason before releasing the funds.
-- **Example:** A parent in Mumbai wires \$12,000 to a university in Boston to pay semester tuition.
+- **Example:** A parent in Mumbai wires ₹10,08,000.00 (about USD 12,000.00) to a university in Boston to pay semester tuition.
 
 ## 2. Annual Outward Limit
-The annual outward limit is the maximum total amount of money an individual or entity is legally allowed to send abroad within a single financial year. Every approved transfer reduces the sender's remaining quota until the fiscal year resets.
-- **Example:** Under a \$250,000 annual limit, a customer who has already remitted \$240,000 can send at most \$10,000 more this year.
+The annual outward limit is the maximum total amount of money an individual or entity is legally allowed to send abroad within a single financial year. Because this regulatory rule is denominated in USD, transfers in INR or other currencies are converted to USD at the dated FX rate to check remaining quota.
+- **Example:** Under a USD 250,000.00 annual limit, a customer who has already remitted USD 240,000.00 can send at most USD 10,000.00 (about ₹8,40,000.00) more this year.
 
 ## 3. Purpose Code
 A purpose code is a standardized regulatory label attached to an international transfer to classify why the money is moving. Different purpose codes carry different documentation rules, tax treatments, and maximum limits.
@@ -23,12 +23,12 @@ Fuzzy matching compares names and addresses by similarity rather than requiring 
 - **Example:** A fuzzy matcher flags `"Jonathon Smyth"` as a 92% match against watchlisted `"Jonathan Smith"`.
 
 ## 6. KYC Tier
-Know Your Customer (KYC) tiering groups users by how thoroughly their identity and source of funds have been verified. Higher verification tiers unlock larger transaction amounts and higher annual limits, while basic tiers stay tightly capped.
-- **Example:** A Tier 1 customer with only basic ID verification is capped at \$2,000 per transfer, whereas a fully verified Tier 3 customer can remit up to \$50,000.
+Know Your Customer (KYC) tiering groups users by how thoroughly their identity and source of funds have been verified. Higher verification tiers unlock larger INR transaction caps and higher limits, while basic tiers stay tightly capped.
+- **Example:** A Tier 1 customer with only basic ID verification is capped at ₹2,00,000.00 per transfer, whereas a fully verified Tier 3 customer can remit up to ₹2,00,00,000.00.
 
 ## 7. Structuring
 Structuring (also called "smurfing") is the practice of splitting one large transaction into multiple smaller transfers to stay below reporting or approval thresholds. Compliance engines look across recent history to catch patterns of intentionally fragmented payments.
-- **Example:** A user sends four separate \$9,500 transfers over two days instead of a single \$38,000 transfer that would trigger a \$10,000 reporting rule.
+- **Example:** A user sends four separate ₹8,00,000.00 transfers over two days instead of a single ₹32,00,000.00 transfer that would trigger an ₹8,50,000.00 review threshold.
 
 ## 8. Velocity
 Velocity measures how frequently or rapidly money moves through an account over a rolling time window. Sudden spikes in transaction count or cumulative volume signal potential account takeover, money laundering, or automated abuse.

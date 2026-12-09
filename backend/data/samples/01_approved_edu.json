@@ -1,0 +1,20 @@
+{
+  "request_id": "SYN-REQ-001",
+  "direction": "outward",
+  "customer": {
+    "id": "SYN-CUST-101",
+    "kyc_tier": 2,
+    "residency": "IN"
+  },
+  "beneficiary": {
+    "name": "Boston Technical University",
+    "country": "US",
+    "is_new": true
+  },
+  "amount": "1008000.00",
+  "currency": "INR",
+  "purpose_code": "P-EDU",
+  "documents": ["admission_letter", "fee_invoice"],
+  "fy_to_date_usd": "18000.00",
+  "notes": "SYNTHETIC sample 1: clean outward tuition payment of about ₹10,08,000 (USD 12,000)."
+}

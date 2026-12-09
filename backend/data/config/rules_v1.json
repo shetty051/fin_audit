@@ -1,0 +1,128 @@
+{
+  "_synthetic_notice": "SYNTHETIC - Placeholder compliance rules, INR FX rates, limits, and weights for development/testing only. All numbers require verification.",
+  "config_version": "rules_v1",
+  "base_currency": "INR",
+  "fx_table": {
+    "fx_table_date": "2026-12-01",
+    "rates_to_inr": {
+      "INR": { "rate": "1.00", "needs_verification": true },
+      "USD": { "rate": "84.00", "needs_verification": true },
+      "EUR": { "rate": "90.00", "needs_verification": true },
+      "GBP": { "rate": "106.00", "needs_verification": true },
+      "CAD": { "rate": "60.00", "needs_verification": true },
+      "AUD": { "rate": "55.00", "needs_verification": true },
+      "AED": { "rate": "22.87", "needs_verification": true },
+      "SGD": { "rate": "62.50", "needs_verification": true }
+    }
+  },
+  "annual_limit_usd": {
+    "value": "250000.00",
+    "needs_verification": true
+  },
+  "kyc_tier_limits_inr": {
+    "1": { "max_tx_inr": "200000.00", "needs_verification": true },
+    "2": { "max_tx_inr": "2000000.00", "needs_verification": true },
+    "3": { "max_tx_inr": "20000000.00", "needs_verification": true }
+  },
+  "review_thresholds_inr": {
+    "structuring_window_threshold_inr": { "value": "850000.00", "needs_verification": true },
+    "high_value_review_threshold_inr": { "value": "5000000.00", "needs_verification": true }
+  },
+  "purpose_catalogue": {
+    "P-EDU": {
+      "description": "Overseas tuition and university living expenses",
+      "status": "permitted",
+      "required_documents": ["admission_letter", "fee_invoice"]
+    },
+    "P-TRAVEL": {
+      "description": "Private or business foreign travel",
+      "status": "permitted",
+      "required_documents": ["passport", "travel_itinerary"]
+    },
+    "P-GIFT": {
+      "description": "Personal gift remittance to family or friends",
+      "status": "permitted",
+      "required_documents": ["relationship_declaration"]
+    },
+    "P-MED": {
+      "description": "Medical treatment abroad",
+      "status": "permitted",
+      "required_documents": ["medical_estimate"]
+    },
+    "P-FAMILY": {
+      "description": "Maintenance of close relatives abroad",
+      "status": "permitted",
+      "required_documents": ["relationship_declaration"]
+    },
+    "P-INVEST": {
+      "description": "Portfolio or equity investment abroad",
+      "status": "restricted",
+      "required_documents": ["source_of_funds", "brokerage_statement", "tax_clearance"]
+    },
+    "P-PROPERTY": {
+      "description": "Acquisition of immovable property abroad",
+      "status": "restricted",
+      "required_documents": ["sale_agreement", "source_of_funds"]
+    },
+    "P-PROHIBITED-EXAMPLE": {
+      "description": "Prohibited speculative or restricted margin transfer",
+      "status": "prohibited",
+      "required_documents": []
+    },
+    "P-CRYPTO": {
+      "description": "Unregulated foreign crypto exchange settlement",
+      "status": "prohibited",
+      "required_documents": []
+    }
+  },
+  "corridor_risk": {
+    "default_risk": "medium",
+    "tiers": {
+      "low": { "enhanced_checks": [] },
+      "medium": {
+        "enhanced_checks": ["beneficiary_relationship_check", "source_of_funds_review"]
+      },
+      "high": {
+        "enhanced_checks": [
+          "senior_compliance_signoff",
+          "source_of_wealth_verification",
+          "beneficiary_bank_due_diligence"
+        ]
+      }
+    },
+    "countries": {
+      "US": "low",
+      "GB": "low",
+      "SG": "low",
+      "CA": "low",
+      "AU": "low",
+      "DE": "low",
+      "FR": "low",
+      "JP": "low",
+      "IN": "medium",
+      "AE": "medium",
+      "TH": "medium",
+      "TR": "medium",
+      "BR": "medium",
+      "ZA": "medium",
+      "MX": "medium",
+      "MM": "high",
+      "BY": "high",
+      "VE": "high",
+      "AF": "high",
+      "YE": "high"
+    }
+  },
+  "sanctions_thresholds": {
+    "reject_at_or_above": { "value": 90, "needs_verification": true },
+    "review_at_or_above": { "value": 75, "needs_verification": true }
+  },
+  "risk_weights": {
+    "LIM-001": { "pass": 0, "warn": 20, "fail": 45, "needs_verification": true },
+    "KYC-001": { "pass": 0, "warn": 15, "fail": 40, "needs_verification": true },
+    "PUR-001": { "pass": 0, "warn": 20, "fail": 45, "needs_verification": true },
+    "COR-001": { "pass": 0, "warn": 15, "warn_high": 30, "fail": 45, "needs_verification": true },
+    "SAN-001": { "pass": 0, "warn": 25, "fail": 60, "needs_verification": true },
+    "SAN-002": { "pass": 0, "warn": 25, "fail": 60, "needs_verification": true }
+  }
+}

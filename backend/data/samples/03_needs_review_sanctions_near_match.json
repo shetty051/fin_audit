@@ -1,0 +1,20 @@
+{
+  "request_id": "SYN-REQ-003",
+  "direction": "outward",
+  "customer": {
+    "id": "SYN-CUST-103",
+    "kyc_tier": 2,
+    "residency": "IN"
+  },
+  "beneficiary": {
+    "name": "Al Noor Traders",
+    "country": "US",
+    "is_new": true
+  },
+  "amount": "378000.00",
+  "currency": "INR",
+  "purpose_code": "P-GIFT",
+  "documents": ["relationship_declaration"],
+  "fy_to_date_usd": "5000.00",
+  "notes": "SYNTHETIC sample 3: near-match sanctions screening candidate."
+}

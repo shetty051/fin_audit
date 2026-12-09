@@ -1,0 +1,20 @@
+{
+  "request_id": "SYN-REQ-005",
+  "direction": "outward",
+  "customer": {
+    "id": "SYN-CUST-105",
+    "kyc_tier": 3,
+    "residency": "IN"
+  },
+  "beneficiary": {
+    "name": "Northstar Clearing House",
+    "country": "SG",
+    "is_new": true
+  },
+  "amount": "420000.00",
+  "currency": "INR",
+  "purpose_code": "P-PROHIBITED-EXAMPLE",
+  "documents": [],
+  "fy_to_date_usd": "0.00",
+  "notes": "SYNTHETIC sample 5: prohibited purpose code."
+}

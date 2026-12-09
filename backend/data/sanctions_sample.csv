@@ -1,0 +1,61 @@
+entry_id,name,entity_type,program,country,notes
+SYN-001,Al-Noor Trading LLC,entity,SYNTHETIC-SDN,AE,SYNTHETIC obvious entity
+SYN-002,Kestrel Arms Export Ltd,entity,SYNTHETIC-SDN,BY,SYNTHETIC obvious entity
+SYN-003,Vanguard Shadow Holdings Inc,entity,SYNTHETIC-SDN,VE,SYNTHETIC obvious entity
+SYN-004,Red Crescent Horizon Corp,entity,SYNTHETIC-SDN,YE,SYNTHETIC obvious entity
+SYN-005,Bosphorus Maritime Logistics Pvt Ltd,entity,SYNTHETIC-SDN,TR,SYNTHETIC obvious entity
+SYN-006,Caspian Petrochemical Syndicate,entity,SYNTHETIC-SDN,BY,SYNTHETIC obvious entity
+SYN-007,Golden Crescent Bullion FZCO,entity,SYNTHETIC-SDN,AE,SYNTHETIC obvious entity
+SYN-008,Ironclad Defence Systems GmbH,entity,SYNTHETIC-SDN,MM,SYNTHETIC obvious entity
+SYN-009,Blackwater Freight Forwarding SA,entity,SYNTHETIC-SDN,AF,SYNTHETIC obvious entity
+SYN-010,Orion Dual-Use Tech Limited,entity,SYNTHETIC-SDN,BY,SYNTHETIC obvious entity
+SYN-011,Viktor Petrovich Sokolov,individual,SYNTHETIC-SDN,BY,SYNTHETIC obvious individual
+SYN-012,Tariq Al-Mansoor,individual,SYNTHETIC-SDN,YE,SYNTHETIC obvious individual
+SYN-013,José María Mendoza,individual,SYNTHETIC-SDN,VE,SYNTHETIC diacritic individual
+SYN-014,François-Xavier Beaumont,individual,SYNTHETIC-SDN,FR,SYNTHETIC diacritic individual
+SYN-015,Müller & Söhne Export AG,entity,SYNTHETIC-SDN,DE,SYNTHETIC diacritic entity
+SYN-016,Al Noor Trding Co,entity,SYNTHETIC-SDN,AE,SYNTHETIC misspelled variant
+SYN-017,Kestrell Armz Export,entity,SYNTHETIC-SDN,BY,SYNTHETIC misspelled variant
+SYN-018,Vangard Shado Holdings,entity,SYNTHETIC-SDN,VE,SYNTHETIC misspelled variant
+SYN-019,Victor Petrovich Sokoloff,individual,SYNTHETIC-SDN,BY,SYNTHETIC misspelled/transliterated variant
+SYN-020,Mohammed Al Rashid,individual,SYNTHETIC-SDN,YE,SYNTHETIC transliteration variant
+SYN-021,Muhammad Al-Rashed,individual,SYNTHETIC-SDN,YE,SYNTHETIC transliteration variant
+SYN-022,Aleksandr Sergeyevich Volkov,individual,SYNTHETIC-SDN,BY,SYNTHETIC transliteration variant
+SYN-023,Alexander Sergeevich Wolkoff,individual,SYNTHETIC-SDN,BY,SYNTHETIC transliteration variant
+SYN-024,Yusuf Ibrahim Al-Hashimi,individual,SYNTHETIC-SDN,AF,SYNTHETIC transliteration variant
+SYN-025,Youssouf Ebrahim Hashimi,individual,SYNTHETIC-SDN,AF,SYNTHETIC transliteration variant
+SYN-026,Qasim Abdul-Karim Haddad,individual,SYNTHETIC-SDN,YE,SYNTHETIC transliteration variant
+SYN-027,Kassim Abdel Karim Hadad,individual,SYNTHETIC-SDN,YE,SYNTHETIC transliteration variant
+SYN-028,Svetlana Nikolayevna Morozova,individual,SYNTHETIC-SDN,BY,SYNTHETIC transliteration variant
+SYN-029,Ziad Hassan Al-Khouri,individual,SYNTHETIC-SDN,AE,SYNTHETIC transliteration variant
+SYN-030,Karamat Ullah Shinwari,individual,SYNTHETIC-SDN,AF,SYNTHETIC transliteration variant
+SYN-031,Arthur Pendelton,individual,SYNTHETIC-WATCH,GB,SYNTHETIC ordinary distractor name
+SYN-032,Beatrice Montgomery,individual,SYNTHETIC-WATCH,US,SYNTHETIC ordinary distractor name
+SYN-033,Carlos Eduardo Herrera,individual,SYNTHETIC-WATCH,MX,SYNTHETIC ordinary distractor name
+SYN-034,Darius Vance,individual,SYNTHETIC-WATCH,CA,SYNTHETIC ordinary distractor name
+SYN-035,Evelyn Whitmore,individual,SYNTHETIC-WATCH,AU,SYNTHETIC ordinary distractor name
+SYN-036,Fabian Lindqvist,individual,SYNTHETIC-WATCH,DE,SYNTHETIC ordinary distractor name
+SYN-037,Gabriella Rossi,individual,SYNTHETIC-WATCH,FR,SYNTHETIC ordinary distractor name
+SYN-038,Haruto Takahashi,individual,SYNTHETIC-WATCH,JP,SYNTHETIC ordinary distractor name
+SYN-039,Isabella Fernandez,individual,SYNTHETIC-WATCH,MX,SYNTHETIC ordinary distractor name
+SYN-040,Julian Blackwood,individual,SYNTHETIC-WATCH,GB,SYNTHETIC ordinary distractor name
+SYN-041,Katarina Novak,individual,SYNTHETIC-WATCH,DE,SYNTHETIC ordinary distractor name
+SYN-042,Lawrence Sterling,individual,SYNTHETIC-WATCH,US,SYNTHETIC ordinary distractor name
+SYN-043,Miriam Goldstein,individual,SYNTHETIC-WATCH,CA,SYNTHETIC ordinary distractor name
+SYN-044,Nathaniel Brooks,individual,SYNTHETIC-WATCH,US,SYNTHETIC ordinary distractor name
+SYN-045,Olivia Kensington,individual,SYNTHETIC-WATCH,GB,SYNTHETIC ordinary distractor name
+SYN-046,Patrick O'Sullivan,individual,SYNTHETIC-WATCH,AU,SYNTHETIC ordinary distractor name
+SYN-047,Quentin Mercer,individual,SYNTHETIC-WATCH,US,SYNTHETIC ordinary distractor name
+SYN-048,Rebecca Thornton,individual,SYNTHETIC-WATCH,GB,SYNTHETIC ordinary distractor name
+SYN-049,Sebastian Brandt,individual,SYNTHETIC-WATCH,DE,SYNTHETIC ordinary distractor name
+SYN-050,Tatiana Kovaleva,individual,SYNTHETIC-WATCH,BY,SYNTHETIC ordinary distractor name
+SYN-051,Apex Meridian Partners LP,entity,SYNTHETIC-WATCH,SG,SYNTHETIC ordinary distractor entity
+SYN-052,Bluewater Maritime Services Inc,entity,SYNTHETIC-WATCH,US,SYNTHETIC ordinary distractor entity
+SYN-053,Cedarwood Capital Advisors LLC,entity,SYNTHETIC-WATCH,US,SYNTHETIC ordinary distractor entity
+SYN-054,Delta Ridge Mining Corp,entity,SYNTHETIC-WATCH,ZA,SYNTHETIC ordinary distractor entity
+SYN-055,Emerald Coast Timber Ltd,entity,SYNTHETIC-WATCH,BR,SYNTHETIC ordinary distractor entity
+SYN-056,Falcon Crest Aviation Pvt Ltd,entity,SYNTHETIC-WATCH,AE,SYNTHETIC ordinary distractor entity
+SYN-057,Granite Peak Minerals SA,entity,SYNTHETIC-WATCH,BR,SYNTHETIC ordinary distractor entity
+SYN-058,Harborview Commodities Co,entity,SYNTHETIC-WATCH,SG,SYNTHETIC ordinary distractor entity
+SYN-059,Keystone Industrial Supply Inc,entity,SYNTHETIC-WATCH,US,SYNTHETIC ordinary distractor entity
+SYN-060,Silverline Charter Brokers Ltd,entity,SYNTHETIC-WATCH,GB,SYNTHETIC ordinary distractor entity

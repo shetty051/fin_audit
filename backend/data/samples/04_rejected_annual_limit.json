@@ -1,0 +1,20 @@
+{
+  "request_id": "SYN-REQ-004",
+  "direction": "outward",
+  "customer": {
+    "id": "SYN-CUST-104",
+    "kyc_tier": 3,
+    "residency": "IN"
+  },
+  "beneficiary": {
+    "name": "Clara Jensen",
+    "country": "DE",
+    "is_new": false
+  },
+  "amount": "840000.00",
+  "currency": "INR",
+  "purpose_code": "P-GIFT",
+  "documents": ["relationship_declaration"],
+  "fy_to_date_usd": "245000.00",
+  "notes": "SYNTHETIC sample 4: ₹8,40,000 (USD 10,000) breaches annual outward USD 250,000 limit."
+}
