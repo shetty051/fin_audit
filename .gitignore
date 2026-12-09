@@ -29,6 +29,7 @@ chroma/
 chroma_data/
 **/chroma/
 **/chroma_data/
+**/flashrank_cache/
 
 # OS / IDE
 .DS_Store

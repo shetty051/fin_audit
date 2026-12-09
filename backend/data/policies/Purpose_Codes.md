@@ -1,0 +1,6 @@
+<!-- SYNTHETIC POLICY TEMPLATE - FOR DEVELOPMENT AND TESTING ONLY -->
+# Purpose Codes and Supporting Documentation Policy
+
+## PUR-001 Purpose Code Eligibility and Required Documents
+
+Every remittance must declare an approved internal purpose code classifying the economic reason for the cross-border movement of funds under configuration {{config_version}}. Permitted codes ({{purpose.permitted_codes}}) cover routine personal, medical, travel, and educational transfers, such as overseas tuition payments requiring {{purpose.edu_docs}}. Restricted codes ({{purpose.restricted_codes}}) cover higher-scrutiny capital or asset transfers, such as outward portfolio investments requiring {{purpose.invest_docs}}. Prohibited codes ({{purpose.prohibited_codes}}) and any unrecognized purpose code trigger an immediate hard failure contributing {{risk_weights.PUR-001.fail}} risk points and resulting in an automatic rejection verdict regardless of customer tier or corridor. When a transfer uses a permitted or restricted code but omits one or more mandatory supporting documents, the rule records a warning contributing {{risk_weights.PUR-001.warn}} risk points and routes the case for manual analyst review until the missing paperwork is verified and attached. Transfers declaring permitted or restricted codes with complete documentation pass with zero added risk weight.

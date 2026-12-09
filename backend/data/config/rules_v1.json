@@ -26,6 +26,9 @@
   },
   "review_thresholds_inr": {
     "structuring_window_threshold_inr": { "value": "850000.00", "needs_verification": true },
+    "structuring_lookback_days": { "value": 7, "needs_verification": true },
+    "velocity_window_hours": { "value": 24, "needs_verification": true },
+    "velocity_max_tx_count": { "value": 5, "needs_verification": true },
     "high_value_review_threshold_inr": { "value": "5000000.00", "needs_verification": true }
   },
   "purpose_catalogue": {
@@ -123,6 +126,8 @@
     "PUR-001": { "pass": 0, "warn": 20, "fail": 45, "needs_verification": true },
     "COR-001": { "pass": 0, "warn": 15, "warn_high": 30, "fail": 45, "needs_verification": true },
     "SAN-001": { "pass": 0, "warn": 25, "fail": 60, "needs_verification": true },
-    "SAN-002": { "pass": 0, "warn": 25, "fail": 60, "needs_verification": true }
+    "SAN-002": { "pass": 0, "warn": 25, "fail": 60, "needs_verification": true },
+    "VEL-001": { "pass": 0, "warn": 20, "fail": 40, "needs_verification": true },
+    "STR-001": { "pass": 0, "warn": 25, "fail": 50, "needs_verification": true }
   }
 }

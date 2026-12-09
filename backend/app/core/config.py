@@ -8,6 +8,7 @@ hardcoded across application modules.
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -70,6 +71,18 @@ class Settings(BaseSettings):
         default=BACKEND_DIR / "data" / "chroma_data",
         description="Directory where Chroma vector embeddings are persisted.",
     )
+    chroma_collection_name: str = Field(
+        default="finaudit_policies",
+        description="ChromaDB collection name for rendered policy rule chunks.",
+    )
+    bm25_index_path: Path = Field(
+        default=BACKEND_DIR / "data" / "bm25_index.pkl",
+        description="Path to the serialized BM25 lexical index and chunk metadata.",
+    )
+    flashrank_cache_dir: Path = Field(
+        default=BACKEND_DIR / "data" / "flashrank_cache",
+        description="Directory where FlashRank cross-encoder model files are cached.",
+    )
 
     # Gemini API & model IDs (kept strictly in config)
     gemini_api_key: str = Field(
@@ -83,6 +96,23 @@ class Settings(BaseSettings):
     gemini_embedding_model_id: str = Field(
         default="gemini-embedding-001",
         description="Gemini embedding model ID for policy vector indexing.",
+    )
+    gemini_embedding_dimension: int = Field(
+        default=768,
+        ge=64,
+        le=3072,
+        description="Fixed output embedding dimensionality passed to google-genai.",
+    )
+    embedding_mode: Literal["gemini", "offline"] = Field(
+        default="gemini",
+        description=(
+            "Embedding mode ('gemini' requires GEMINI_API_KEY; "
+            "'offline' enables explicit degraded mode)."
+        ),
+    )
+    flashrank_model_name: str = Field(
+        default="ms-marco-MiniLM-L-12-v2",
+        description="FlashRank cross-encoder model name for policy reranking.",
     )
     llm_timeout_seconds: float = Field(
         default=30.0,
@@ -136,10 +166,15 @@ class Settings(BaseSettings):
         ge=1,
         description="Number of candidate chunks fetched per retriever before rank fusion.",
     )
-    rag_rerank_top_n: int = Field(
-        default=4,
+    rag_rrf_k: int = Field(
+        default=60,
         ge=1,
-        description="Number of top policy chunks retained after reranking.",
+        description="Reciprocal Rank Fusion constant k.",
+    )
+    rag_rerank_top_n: int = Field(
+        default=5,
+        ge=1,
+        description="Number of top policy chunks retained after FlashRank reranking.",
     )
     max_request_bytes: int = Field(
         default=1_048_576,

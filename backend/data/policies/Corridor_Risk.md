@@ -1,0 +1,6 @@
+<!-- SYNTHETIC POLICY TEMPLATE - FOR DEVELOPMENT AND TESTING ONLY -->
+# Destination Corridor Risk Policy
+
+## COR-001 Destination Corridor Risk and Enhanced Due Diligence
+
+FinAudit classifies beneficiary destination jurisdictions into low-risk, medium-risk, and high-risk corridors under rules version {{config_version}} to scale due diligence proportionally to regional financial-crime exposure. Low-risk corridors ({{corridor.low_countries}}) clear automatically with no enhanced checks required. Medium-risk corridors ({{corridor.medium_countries}}) trigger a warning carrying {{risk_weights.COR-001.warn}} risk points and require analyst completion of enhanced checks covering {{corridor.medium_checks}}. High-risk corridors ({{corridor.high_countries}}) also route to manual review with an elevated weight of {{risk_weights.COR-001.warn_high}} risk points and mandatory enhanced checks covering {{corridor.high_checks}}. Because unlisted jurisdictions could represent emerging sanctions evasion or shell-routing corridors, any country code absent from the configured corridor table defaults fail-safe to {{corridor.default_risk}} risk rather than passing silently. Corridor warnings never cause an automatic rejection on their own, but always prevent straight-through approval and require documented compliance sign-off, especially when sending to a first-time beneficiary.
