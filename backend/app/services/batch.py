@@ -2,13 +2,14 @@
 
 Run from `backend/` as:
 `python -m app.services.batch path/to/file.csv`
-Processes up to 1000 rows, saves every case to the database via `audit()`, and
-prints counts by verdict/tier, LLM calls saved versus full-agent mode, and time.
+Processes up to 1000 rows concurrently while serializing audit_log chain commits,
+then prints counts by verdict/tier, LLM calls saved versus full-agent mode, and time.
 """
 
 import argparse
 import csv
 import sys
+import threading
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -19,9 +20,15 @@ from pydantic import BaseModel
 
 from app.core.config import Settings, get_settings
 from app.core.llm import GeminiLLMClient
+from app.db.repository import get_customer_history
 from app.db.session import get_database_url, get_session_factory
 from app.rules.schemas import InputErrorResponse
-from app.services.audit_service import AuditResult, audit
+from app.services.audit_service import (
+    AuditResult,
+    parse_audit_request,
+    persist_audit_outcome,
+)
+from app.services.triage import triage_request
 
 
 class BatchSummary(BaseModel):
@@ -41,7 +48,7 @@ class BatchSummary(BaseModel):
 def _row_to_payload(row: dict[str, str]) -> dict[str, Any]:
     raw_docs = (row.get("documents") or "").strip()
     docs = [d.strip() for d in raw_docs.replace(";", "|").split("|") if d.strip()]
-    is_new_raw = (row.get("is_new") or "true").strip().lower()
+    is_new_raw = (row.get("beneficiary_is_new") or row.get("is_new") or "true").strip().lower()
     return {
         "request_id": (row.get("request_id") or "").strip(),
         "direction": (row.get("direction") or "outward").strip().lower(),
@@ -91,6 +98,7 @@ def process_batch_csv(
 
     db_url = get_database_url(cfg)
     engine, factory = get_session_factory(db_url, settings=cfg)
+    persist_lock = threading.Lock()
 
     def _process_one(row: dict[str, str]) -> AuditResult | InputErrorResponse:
         try:
@@ -98,16 +106,32 @@ def process_batch_csv(
         except (ValueError, KeyError) as exc:
             return InputErrorResponse(error_code="INVALID_CSV_ROW", message=str(exc))
 
-        session = factory()
+        parsed = parse_audit_request(payload)
+        if isinstance(parsed, InputErrorResponse):
+            return parsed
+
+        read_session = factory()
         try:
-            res = audit(payload, session=session, settings=cfg, llm_client=llm_client)
-            session.commit()
-            return res
-        except Exception:
-            session.rollback()
-            raise
+            history = get_customer_history(read_session, parsed.customer.id)
         finally:
-            session.close()
+            read_session.close()
+
+        outcome = triage_request(parsed, history=history, settings=cfg, llm_client=llm_client)
+        if isinstance(outcome, InputErrorResponse):
+            return outcome
+
+        # Serialize case + hash-chained audit_log writes to keep the chain strictly linear.
+        with persist_lock:
+            write_session = factory()
+            try:
+                res = persist_audit_outcome(parsed, outcome, session=write_session)
+                write_session.commit()
+                return res
+            except Exception:
+                write_session.rollback()
+                raise
+            finally:
+                write_session.close()
 
     t0 = time.perf_counter()
     try:
@@ -133,7 +157,6 @@ def process_batch_csv(
             tier_counts[item.tier] += 1
             llm_calls_used += item.llm_calls
 
-    # Baseline assumes running the full agent requires at least 1 LLM explanation call per row.
     baseline_calls = processed
     calls_saved = max(0, baseline_calls - llm_calls_used)
 
@@ -151,17 +174,11 @@ def process_batch_csv(
 
 
 def main(argv: list[str] | None = None) -> int:
-    """CLI entrypoint for `python -m app.services.batch file.csv`."""
-    parser = argparse.ArgumentParser(description="Run FinAudit batch CSV compliance audit.")
-    parser.add_argument("csv_path", type=Path, help="Path to CSV file (up to 1000 rows).")
+    """CLI entrypoint for `python -m app.services.batch`."""
+    parser = argparse.ArgumentParser(description="Run FinAudit batch CSV compliance processing.")
+    parser.add_argument("csv_path", type=Path, help="Path to CSV batch file (<= 1000 rows).")
     args = parser.parse_args(argv)
-
-    try:
-        summary = process_batch_csv(args.csv_path)
-    except (FileNotFoundError, ValueError) as exc:
-        print(f"ERROR: {exc}", file=sys.stderr)
-        return 1
-
+    summary = process_batch_csv(args.csv_path)
     print(summary.model_dump_json(indent=2))
     return 0
 

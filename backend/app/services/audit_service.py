@@ -1,8 +1,8 @@
-"""Single audit entry point combining DB history, tiered triage, and case persistence.
+"""Single audit entry point combining DB history, tiered triage, and hash-chained persistence.
 
 `audit(request)` is the unified service entrypoint used by both batch mode and
-the HTTP API: it loads customer history from the database (computing `fy_to_date_usd`
-authoritatively), runs Tier 0/Tier 1 triage, and saves the case and transfer rows.
+the HTTP API: it loads customer history from SQLite (computing `fy_to_date_usd`
+authoritatively), runs Tier 0/Tier 1 triage, saves the case, and logs the hash chain.
 """
 
 import json
@@ -11,15 +11,18 @@ from datetime import datetime
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field, ValidationError
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.agent.schemas import StructuredExplanation, TraceStep
 from app.core.config import Settings, get_settings
 from app.core.llm import GeminiLLMClient
+from app.db.models import Case
 from app.db.repository import get_customer_history, save_audit_records
 from app.db.session import session_scope
 from app.rules.schemas import InputErrorResponse, RemittanceRequest
-from app.services.triage import triage_request
+from app.services.audit_log import append_audit_event, record_config_version_if_changed
+from app.services.triage import TriageOutcome, triage_request
 
 
 class AuditResult(BaseModel):
@@ -43,9 +46,10 @@ class AuditResult(BaseModel):
     status: str
 
 
-def _parse_request(
+def parse_audit_request(
     raw: RemittanceRequest | Mapping[str, Any] | str,
 ) -> RemittanceRequest | InputErrorResponse:
+    """Validate raw JSON string, mapping, or model into `RemittanceRequest`."""
     if isinstance(raw, RemittanceRequest):
         return raw
     try:
@@ -58,20 +62,17 @@ def _parse_request(
         )
 
 
-def _run_with_session(
+def persist_audit_outcome(
     req: RemittanceRequest,
-    session: Session,
+    outcome: TriageOutcome,
     *,
-    settings: Settings,
-    llm_client: GeminiLLMClient | None,
-    as_of: datetime | None,
-) -> AuditResult | InputErrorResponse:
-    history = get_customer_history(session, req.customer.id, as_of=as_of)
-    outcome = triage_request(req, history=history, settings=settings, llm_client=llm_client)
-    if isinstance(outcome, InputErrorResponse):
-        return outcome
-
-    case_status = "OPEN" if outcome.verdict == "NEEDS_REVIEW" else outcome.verdict
+    session: Session,
+) -> AuditResult:
+    """Persist case/transfer rows and append audit_log events when newly created."""
+    already_exists = (
+        session.scalar(select(Case.id).where(Case.request_id == req.request_id)) is not None
+    )
+    case_status = "pending_review" if outcome.verdict == "NEEDS_REVIEW" else outcome.verdict
     case_row = save_audit_records(
         session,
         request=req,
@@ -85,6 +86,50 @@ def _run_with_session(
         latency_ms=outcome.latency_ms,
         status=case_status,
     )
+    if not already_exists:
+        record_config_version_if_changed(
+            session, config_version=outcome.config_version, actor="system"
+        )
+        append_audit_event(
+            session,
+            event_type="AUDIT_RUN",
+            actor="system",
+            case_id=case_row.id,
+            payload={
+                "request_id": req.request_id,
+                "customer_id": req.customer.id,
+                "amount_inr": str(outcome.decision.get("amount_inr", "")),
+                "currency": req.currency,
+                "config_version": outcome.config_version,
+            },
+        )
+        append_audit_event(
+            session,
+            event_type="TIER_DECISION",
+            actor="system",
+            case_id=case_row.id,
+            payload={
+                "request_id": req.request_id,
+                "tier": outcome.tier,
+                "explanation_source": outcome.explanation_source,
+                "llm_calls": outcome.llm_calls,
+            },
+        )
+        append_audit_event(
+            session,
+            event_type="VERDICT_RECORDED",
+            actor="system",
+            case_id=case_row.id,
+            payload={
+                "request_id": req.request_id,
+                "verdict": outcome.verdict,
+                "risk_score": outcome.risk_score,
+                "rule_ids": outcome.rule_ids,
+                "status": case_row.status,
+                "config_version": outcome.config_version,
+            },
+        )
+
     return AuditResult(
         case_id=case_row.id,
         request_id=req.request_id,
@@ -105,6 +150,21 @@ def _run_with_session(
     )
 
 
+def _run_with_session(
+    req: RemittanceRequest,
+    session: Session,
+    *,
+    settings: Settings,
+    llm_client: GeminiLLMClient | None,
+    as_of: datetime | None,
+) -> AuditResult | InputErrorResponse:
+    history = get_customer_history(session, req.customer.id, as_of=as_of)
+    outcome = triage_request(req, history=history, settings=settings, llm_client=llm_client)
+    if isinstance(outcome, InputErrorResponse):
+        return outcome
+    return persist_audit_outcome(req, outcome, session=session)
+
+
 def audit(
     request: RemittanceRequest | Mapping[str, Any] | str,
     *,
@@ -115,7 +175,7 @@ def audit(
 ) -> AuditResult | InputErrorResponse:
     """Run DB-backed tiered triage on a remittance request, persist the case, and return it."""
     cfg = settings or get_settings()
-    parsed = _parse_request(request)
+    parsed = parse_audit_request(request)
     if isinstance(parsed, InputErrorResponse):
         return parsed
 
