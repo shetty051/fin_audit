@@ -58,6 +58,15 @@ def reset_request_id(token: Token[str]) -> None:
     _request_id_ctx.reset(token)
 
 
+class RequestIdFilter(logging.Filter):
+    """Attach active `request_id` ContextVar onto every LogRecord before formatting."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        if not hasattr(record, "request_id"):
+            record.request_id = get_request_id()
+        return True
+
+
 class JsonLogFormatter(logging.Formatter):
     """Formats log records as single-line JSON objects with a request_id field."""
 
@@ -85,6 +94,7 @@ def configure_logging(level: str = "INFO") -> None:
     numeric_level = getattr(logging, level.upper(), logging.INFO)
     handler = logging.StreamHandler(sys.stdout)
     handler.setFormatter(JsonLogFormatter())
+    handler.addFilter(RequestIdFilter())
 
     root_logger = logging.getLogger()
     root_logger.handlers.clear()

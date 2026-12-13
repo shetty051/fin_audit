@@ -42,6 +42,8 @@ class BatchSummary(BaseModel):
     llm_calls_used: int
     llm_calls_always_agent_baseline: int
     llm_calls_saved: int
+    degraded: bool = False
+    degraded_reason: str | None = None
     total_ms: float
 
 
@@ -146,6 +148,7 @@ def process_batch_csv(
     llm_calls_used = 0
     processed = 0
     errors = 0
+    degraded_reasons: list[str] = []
 
     for item in outcomes:
         if isinstance(item, InputErrorResponse):
@@ -156,6 +159,8 @@ def process_batch_csv(
             verdict_counts[item.verdict] += 1
             tier_counts[item.tier] += 1
             llm_calls_used += item.llm_calls
+            if item.degraded and item.degraded_reason:
+                degraded_reasons.append(item.degraded_reason)
 
     baseline_calls = processed
     calls_saved = max(0, baseline_calls - llm_calls_used)
@@ -169,6 +174,8 @@ def process_batch_csv(
         llm_calls_used=llm_calls_used,
         llm_calls_always_agent_baseline=baseline_calls,
         llm_calls_saved=calls_saved,
+        degraded=bool(degraded_reasons),
+        degraded_reason=degraded_reasons[0] if degraded_reasons else None,
         total_ms=total_ms,
     )
 

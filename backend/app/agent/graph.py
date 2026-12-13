@@ -127,9 +127,14 @@ def run_agent(
         for item in retrieved_rules
     ]
 
+    retrieval_degraded = bool(final_state.get("retrieval_degraded", False))
+    degraded_reason = tracker.last_error_code or (
+        "RETRIEVAL_DEGRADED" if retrieval_degraded else None
+    )
+    degraded = bool(tracker.last_error_code) or retrieval_degraded
     tool_evidence: dict[str, Any] = {
         "decision": final_state.get("decision"),
-        "retrieval_degraded": bool(final_state.get("retrieval_degraded", False)),
+        "retrieval_degraded": retrieval_degraded,
         "retry_count": int(final_state.get("retry_count", 0)),
         "tokens_used": int(final_state.get("tokens_used", 0)),
     }
@@ -144,8 +149,74 @@ def run_agent(
         citations=citations,
         tool_evidence=tool_evidence,
         explanation_source=final_state.get("explanation_source", "none"),
+        degraded=degraded,
+        degraded_reason=degraded_reason,
         llm_calls=int(final_state.get("llm_calls", 0)),
         tokens_used=int(final_state.get("tokens_used", 0)),
         latency_ms=wall_latency_ms,
         trace=trace,
+    )
+
+
+def ask_policy(
+    question: str,
+    *,
+    settings: Settings | None = None,
+    llm_client: GeminiLLMClient | None = None,
+) -> AgentOutput:
+    """Answer a compliance policy question directly in `policy_qa` mode via RAG + validation."""
+    cfg = settings or get_settings()
+    llm = llm_client or GeminiLLMClient(settings=cfg)
+    budget = RunBudgetTracker(max_calls=cfg.llm_run_call_budget)
+    started = time.perf_counter()
+
+    state: AgentState = {
+        "raw_input": question.strip(),
+        "mode": "policy_qa",
+        "retry_count": 0,
+        "llm_calls": 0,
+        "tokens_used": 0,
+        "llm_latency_ms": 0.0,
+        "explanation_source": "none",
+    }
+    state.update(retrieve_node(state, settings=cfg))
+    for _ in range(cfg.agent_max_explain_retries + 1):
+        state.update(explain_node(state, llm=llm, tracker=budget))
+        state.update(validate_node(state, max_retries=cfg.agent_max_explain_retries))
+        if not state.get("validation_error"):
+            break
+
+    wall_ms = round((time.perf_counter() - started) * 1000, 2)
+    raw_expl = state.get("explanation")
+    explanation = StructuredExplanation.model_validate(raw_expl) if raw_expl else None
+    retrieved_rules = state.get("retrieved_rules", [])
+    retrieval_degraded = bool(state.get("retrieval_degraded", False))
+    degraded = bool(budget.last_error_code) or retrieval_degraded
+    degraded_reason = budget.last_error_code or (
+        "RETRIEVAL_DEGRADED" if retrieval_degraded else None
+    )
+    citations = [
+        {
+            "rule_id": item["rule_id"],
+            "doc": item["doc"],
+            "title": item["title"],
+            "source": item.get("source"),
+            "bm25_rank": item.get("bm25_rank"),
+            "dense_rank": item.get("dense_rank"),
+            "rerank_score": item.get("rerank_score"),
+        }
+        for item in retrieved_rules
+    ]
+    return AgentOutput(
+        mode="policy_qa",
+        status="COMPLETED",
+        explanation=explanation,
+        citations=citations,
+        tool_evidence={"retrieval_degraded": retrieval_degraded},
+        explanation_source=state.get("explanation_source", "none"),
+        degraded=degraded,
+        degraded_reason=degraded_reason,
+        llm_calls=int(state.get("llm_calls", 0)),
+        tokens_used=int(state.get("tokens_used", 0)),
+        latency_ms=wall_ms,
     )

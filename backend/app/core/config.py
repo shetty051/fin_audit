@@ -37,6 +37,26 @@ class Settings(BaseSettings):
         default="http://localhost:3000,http://127.0.0.1:3000",
         description="Comma-separated list of allowed CORS origins.",
     )
+    api_write_keys: str = Field(
+        default="",
+        description="Comma-separated X-API-Key values permitted for read and write endpoints.",
+    )
+    api_read_keys: str = Field(
+        default="",
+        description="Comma-separated X-API-Key values permitted for read-only GET endpoints.",
+    )
+    rate_limit_per_minute: int = Field(
+        default=60,
+        ge=1,
+        description="Maximum HTTP requests allowed per API key inside one rate-limit window.",
+    )
+    rate_limit_window_seconds: int = Field(
+        default=60,
+        ge=1,
+        description="Sliding window duration in seconds for per-key rate limiting.",
+    )
+    mcp_host: str = Field(default="127.0.0.1", description="Bind host for FastMCP HTTP server.")
+    mcp_port: int = Field(default=8001, ge=1, le=65535, description="Bind port for FastMCP server.")
 
     # Filesystem & storage paths
     data_dir: Path = Field(
@@ -132,6 +152,11 @@ class Settings(BaseSettings):
         default=6,
         ge=1,
         description="Maximum Gemini LLM calls allowed per agent run.",
+    )
+    llm_daily_call_cap: int = Field(
+        default=100,
+        ge=0,
+        description="Global daily Gemini generative call cap; 0 forces template degradation.",
     )
     agent_max_explain_retries: int = Field(
         default=2,

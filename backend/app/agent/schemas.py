@@ -73,6 +73,8 @@ class AgentOutput(BaseModel):
     citations: list[dict[str, Any]] = Field(default_factory=list)
     tool_evidence: dict[str, Any] = Field(default_factory=dict)
     explanation_source: Literal["llm", "template", "none"] = "none"
+    degraded: bool = False
+    degraded_reason: str | None = None
     llm_calls: int = 0
     tokens_used: int = 0
     latency_ms: float = 0.0

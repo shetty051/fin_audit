@@ -8,9 +8,11 @@ and typed error returns for graceful template degradation.
 
 import logging
 import random
+import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from typing import Any
 
 from google import genai
@@ -20,6 +22,35 @@ from pydantic import BaseModel, ValidationError
 from app.core.config import Settings, get_settings
 
 logger = logging.getLogger(__name__)
+_DAILY_LOCK = threading.Lock()
+_DAILY_COUNTS: dict[str, int] = {}
+
+
+def _today_utc() -> str:
+    return datetime.now(tz=UTC).strftime("%Y-%m-%d")
+
+
+def get_daily_llm_calls(day: str | None = None) -> int:
+    """Return total Gemini generative calls attempted today (UTC)."""
+    key = day or _today_utc()
+    with _DAILY_LOCK:
+        return _DAILY_COUNTS.get(key, 0)
+
+
+def reset_daily_llm_calls() -> None:
+    """Reset the in-process daily LLM call counter (intended for tests)."""
+    with _DAILY_LOCK:
+        _DAILY_COUNTS.clear()
+
+
+def _try_consume_daily_cap(cap: int) -> bool:
+    key = _today_utc()
+    with _DAILY_LOCK:
+        used = _DAILY_COUNTS.get(key, 0)
+        if used >= cap:
+            return False
+        _DAILY_COUNTS[key] = used + 1
+        return True
 
 
 @dataclass
@@ -32,6 +63,7 @@ class RunBudgetTracker:
     output_tokens: int = 0
     total_tokens: int = 0
     total_latency_ms: float = 0.0
+    last_error_code: str | None = None
 
     @property
     def remaining_calls(self) -> int:
@@ -105,6 +137,7 @@ class GeminiLLMClient:
     ) -> tuple[str | None, int, float, LLMError | None]:
         """Execute one logical Gemini call with exponential backoff + jitter on 429/5xx."""
         if tracker.remaining_calls <= 0:
+            tracker.last_error_code = "BUDGET_EXHAUSTED"
             return (
                 None,
                 0,
@@ -112,6 +145,25 @@ class GeminiLLMClient:
                 LLMError(
                     error_code="BUDGET_EXHAUSTED",
                     message=f"Per-run LLM call budget ({tracker.max_calls}) exhausted.",
+                    retryable=False,
+                ),
+            )
+
+        if not _try_consume_daily_cap(self.settings.llm_daily_call_cap):
+            tracker.last_error_code = "DAILY_CAP_EXHAUSTED"
+            logger.warning(
+                "Global daily LLM call cap (%s) exhausted; degrading to template mode.",
+                self.settings.llm_daily_call_cap,
+            )
+            return (
+                None,
+                0,
+                0.0,
+                LLMError(
+                    error_code="DAILY_CAP_EXHAUSTED",
+                    message=(
+                        f"Global daily LLM call cap ({self.settings.llm_daily_call_cap}) exhausted."
+                    ),
                     retryable=False,
                 ),
             )
@@ -154,6 +206,7 @@ class GeminiLLMClient:
                 status_code = _extract_status_code(exc)
                 retryable = _is_retryable_error(status_code, exc)
                 err_code = "QUOTA_EXHAUSTED" if status_code == 429 else "API_ERROR"
+                tracker.last_error_code = err_code
                 last_error = LLMError(
                     error_code=err_code,
                     message=f"Gemini API error (status={status_code}): {exc}",
@@ -183,6 +236,7 @@ class GeminiLLMClient:
         active_tracker = tracker or RunBudgetTracker(max_calls=self.settings.llm_run_call_budget)
 
         if not self.settings.gemini_api_key.strip() and self._injected_client is None:
+            active_tracker.last_error_code = "MISSING_API_KEY"
             return LLMResult(
                 ok=False,
                 error=LLMError(
@@ -196,7 +250,8 @@ class GeminiLLMClient:
             prompt, response_schema, system_instruction, active_tracker
         )
         if call_err is not None or raw_text is None:
-            used = 1 if call_err and call_err.error_code != "BUDGET_EXHAUSTED" else 0
+            no_charge = {"BUDGET_EXHAUSTED", "DAILY_CAP_EXHAUSTED"}
+            used = 1 if call_err and call_err.error_code not in no_charge else 0
             return LLMResult(ok=False, error=call_err, calls_used=used)
 
         try:

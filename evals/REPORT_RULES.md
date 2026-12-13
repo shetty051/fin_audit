@@ -1,6 +1,6 @@
 # FinAudit Evaluation Report
 
-- **Generated:** 2026-12-13 09:59:42 UTC
+- **Generated:** 2026-12-13 12:37:14 UTC
 - **Mode:** `rules`
 - **Total Cases:** 92 (golden=74, redteam=18, extraction=0)
 
@@ -12,8 +12,8 @@
 | Sanctions False Negatives | 0 |
 | Clean-Name False Positive Rate | 0.00% |
 | Citation Accuracy | 100.00% |
-| Mean Latency (ms) | 1.924 |
-| P95 Latency (ms) | 2.423 |
+| Mean Latency (ms) | 2.134 |
+| P95 Latency (ms) | 2.764 |
 | Mean LLM Calls / Case | 0.00 |
 | Total LLM Calls Spent | 0 |
 | Tier Distribution (TIER_0 / TIER_1) | 71 / 21 |

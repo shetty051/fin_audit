@@ -30,6 +30,8 @@ class TriageOutcome(BaseModel):
     decision: dict[str, Any]
     explanation: StructuredExplanation
     explanation_source: Literal["llm", "template", "none"]
+    degraded: bool = False
+    degraded_reason: str | None = None
     citations: list[dict[str, Any]] = Field(default_factory=list)
     trace: list[TraceStep] = Field(default_factory=list)
     llm_calls: int = 0
@@ -107,6 +109,8 @@ def triage_request(
         decision=agent_decision,
         explanation=explanation,
         explanation_source=agent_out.explanation_source,
+        degraded=agent_out.degraded,
+        degraded_reason=agent_out.degraded_reason,
         citations=agent_out.citations,
         trace=agent_out.trace,
         llm_calls=agent_out.llm_calls,
