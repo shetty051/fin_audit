@@ -141,9 +141,10 @@ def build_template_explanation(
     else:
         next_steps = ["Block transfer and notify sender of deterministic policy rejection."]
 
+    cited_ids = ", ".join(r.rule_id for r in reasons)
     summary = (
-        f"Deterministic compliance verdict is {verdict} (risk score {risk_score}/100) "
-        f"under config {decision.get('config_version', 'unknown')}."
+        f"Deterministic compliance verdict is {verdict} (risk score {risk_score}/100; "
+        f"rules: {cited_ids}) under config {decision.get('config_version', 'unknown')}."
     )
     return StructuredExplanation(summary=summary, reasons=reasons, next_steps=next_steps)
 

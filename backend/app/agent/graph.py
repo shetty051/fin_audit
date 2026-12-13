@@ -25,6 +25,7 @@ from app.agent.state import AgentState
 from app.agent.trace import build_trace_from_history
 from app.core.config import Settings, get_settings
 from app.core.llm import GeminiLLMClient, RunBudgetTracker
+from app.rules.schemas import CustomerHistory
 
 
 def _route_after_router(state: AgentState) -> str:
@@ -48,6 +49,7 @@ def build_agent_graph(
     settings: Settings | None = None,
     llm_client: GeminiLLMClient | None = None,
     tracker: RunBudgetTracker | None = None,
+    history: CustomerHistory | None = None,
 ):
     """Compile the FinAudit LangGraph StateGraph with MemorySaver checkpointing."""
     cfg = settings or get_settings()
@@ -57,7 +59,7 @@ def build_agent_graph(
     builder = StateGraph(AgentState)
     builder.add_node("router", partial(router_node, llm=llm, tracker=budget))
     builder.add_node("intake", partial(intake_node, llm=llm, tracker=budget))
-    builder.add_node("rules", rules_node)
+    builder.add_node("rules", partial(rules_node, history=history))
     builder.add_node("retrieve", partial(retrieve_node, settings=cfg))
     builder.add_node("explain", partial(explain_node, llm=llm, tracker=budget))
     builder.add_node("validate", partial(validate_node, max_retries=cfg.agent_max_explain_retries))
@@ -82,11 +84,14 @@ def run_agent(
     *,
     settings: Settings | None = None,
     llm_client: GeminiLLMClient | None = None,
+    history: CustomerHistory | None = None,
 ) -> AgentOutput:
     """Execute the FinAudit LangGraph workflow and return structured output + trace."""
     cfg = settings or get_settings()
     tracker = RunBudgetTracker(max_calls=cfg.llm_run_call_budget)
-    compiled = build_agent_graph(settings=cfg, llm_client=llm_client, tracker=tracker)
+    compiled = build_agent_graph(
+        settings=cfg, llm_client=llm_client, tracker=tracker, history=history
+    )
 
     config: dict[str, Any] = {"configurable": {"thread_id": f"run-{uuid4().hex}"}}
     initial_state: AgentState = {

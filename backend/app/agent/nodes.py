@@ -24,7 +24,7 @@ from app.rag.chunking import load_and_chunk_policies, tokenize_for_bm25
 from app.rag.indexing import MissingEmbeddingKeyError
 from app.rag.retrieval import SearchHit, get_rule, hybrid_search
 from app.rules.engine import evaluate
-from app.rules.schemas import InputErrorResponse, RemittanceRequest
+from app.rules.schemas import CustomerHistory, InputErrorResponse, RemittanceRequest
 
 logger = logging.getLogger(__name__)
 
@@ -66,10 +66,10 @@ def _lexical_fallback_hits(query: str, settings: Settings, k: int = 5) -> list[S
     ]
 
 
-def rules_node(state: AgentState) -> dict[str, Any]:
-    """Run the Phase 1 deterministic rules engine; verdict and risk score are final."""
+def rules_node(state: AgentState, *, history: CustomerHistory | None = None) -> dict[str, Any]:
+    """Run the Phase 1+5 deterministic rules engine; verdict and risk score are final."""
     req = RemittanceRequest.model_validate(state["request"])
-    result = evaluate(req)
+    result = evaluate(req, history=history)
     if isinstance(result, InputErrorResponse):
         return {
             "status": "NEEDS_INFO",

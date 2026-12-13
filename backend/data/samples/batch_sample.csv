@@ -1,0 +1,16 @@
+request_id,direction,customer_id,kyc_tier,residency,beneficiary_name,beneficiary_country,beneficiary_is_new,amount,currency,purpose_code,documents,notes
+SYN-BATCH-001,outward,SYN-CUST-001,3,IN,Boston Technical University,US,false,500000.00,INR,P-EDU,admission_letter;fee_invoice,SYNTHETIC clean tuition Tier 0 APPROVED
+SYN-BATCH-002,outward,SYN-CUST-002,3,IN,London Academic Press,GB,false,300000.00,INR,P-TRAVEL,passport;travel_itinerary,SYNTHETIC clean travel Tier 0 APPROVED
+SYN-BATCH-003,outward,SYN-CUST-003,1,IN,Toronto General Hospital,CA,false,100000.00,INR,P-MED,medical_estimate,SYNTHETIC Tier 1 clean medical APPROVED
+SYN-BATCH-004,outward,SYN-CUST-004,2,IN,Elena Weber,DE,false,150000.00,INR,P-GIFT,relationship_declaration,SYNTHETIC clean gift APPROVED
+SYN-BATCH-005,inward,SYN-CUST-005,3,IN,Kyoto Robotics Lab,JP,false,250000.00,INR,P-GIFT,relationship_declaration,SYNTHETIC inward gift APPROVED
+SYN-BATCH-006,outward,SYN-CUST-015,3,IN,Clara Jensen,DE,false,1000000.00,INR,P-GIFT,relationship_declaration,SYNTHETIC LIM-001 DB FY breach Tier 0 REJECTED
+SYN-BATCH-007,outward,SYN-CUST-001,3,IN,Vortex Crypto Exchange,US,true,200000.00,INR,P-CRYPTO,pan_card,SYNTHETIC prohibited purpose Tier 0 REJECTED
+SYN-BATCH-008,outward,SYN-CUST-001,3,IN,Tariq Al-Mansoor,US,true,120000.00,INR,P-GIFT,relationship_declaration,SYNTHETIC SAN-001 exact sanctions match Tier 0 REJECTED
+SYN-BATCH-009,outward,SYN-CUST-001,2,IN,Boston Technical University,US,false,200000.00,INR,P-INVEST,source_of_funds,SYNTHETIC missing docs PUR-001 Tier 1 NEEDS_REVIEW
+SYN-BATCH-010,outward,SYN-CUST-001,3,IN,Desert Pearl Trading,AE,false,300000.00,INR,P-GIFT,relationship_declaration,SYNTHETIC medium corridor COR-001 Tier 1 NEEDS_REVIEW
+SYN-BATCH-011,outward,SYN-CUST-001,3,IN,Tarek Al Mansour,US,true,150000.00,INR,P-GIFT,relationship_declaration,SYNTHETIC SAN-002 near match Tier 1 NEEDS_REVIEW
+SYN-BATCH-012,outward,SYN-CUST-016,2,IN,Elena Weber,DE,false,40000.00,INR,P-GIFT,relationship_declaration,SYNTHETIC VEL-001 seeded velocity Tier 1 NEEDS_REVIEW
+SYN-BATCH-013,outward,SYN-CUST-017,2,IN,London Academic Press,GB,false,200000.00,INR,P-TRAVEL,passport;travel_itinerary,SYNTHETIC STR-001 seeded structuring Tier 1 NEEDS_REVIEW
+SYN-BATCH-014,outward,SYN-CUST-018,3,IN,Pacific Horizon Imports,AU,true,3000000.00,INR,P-GIFT,relationship_declaration,SYNTHETIC BEN-001 high-value new beneficiary Tier 1 NEEDS_REVIEW
+SYN-BATCH-015,outward,SYN-CUST-019,2,IN,Straits Custody Services,SG,false,415000.00,INR,P-GIFT,relationship_declaration,SYNTHETIC RND-001 seeded round-trip Tier 1 NEEDS_REVIEW

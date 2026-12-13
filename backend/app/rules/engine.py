@@ -26,11 +26,13 @@ from app.rules.money import format_inr_with_usd, round_money, to_decimal
 from app.rules.sanctions import WatchlistEntry, load_watchlist
 from app.rules.schemas import (
     CheckResult,
+    CustomerHistory,
     Decision,
     InputErrorResponse,
     NormalizedAmounts,
     RemittanceRequest,
 )
+from app.services.detectors import run_behavioural_detectors
 
 
 def load_rules_config(config_path: Path | None = None) -> dict[str, Any]:
@@ -128,6 +130,7 @@ def _build_reasons(results: list[CheckResult], normalized: NormalizedAmounts) ->
 def evaluate(
     request: RemittanceRequest,
     *,
+    history: CustomerHistory | None = None,
     config: dict[str, Any] | None = None,
     watchlist: list[WatchlistEntry] | None = None,
 ) -> Decision | InputErrorResponse:
@@ -137,13 +140,23 @@ def evaluate(
     if isinstance(normalized, InputErrorResponse):
         return normalized
 
+    effective_history = history or CustomerHistory(
+        fy_to_date_usd=to_decimal(request.fy_to_date_usd)
+    )
+    effective_request = request.model_copy(
+        update={"fy_to_date_usd": effective_history.fy_to_date_usd}
+    )
+
     loaded_watchlist = watchlist if watchlist is not None else load_watchlist()
     results = [
-        check_annual_limit(request, normalized, loaded_config),
-        check_kyc_tier(request, normalized, loaded_config),
-        check_purpose(request, loaded_config),
-        check_corridor_risk(request, loaded_config),
-        check_sanctions(request, loaded_watchlist, loaded_config),
+        check_annual_limit(effective_request, normalized, loaded_config),
+        check_kyc_tier(effective_request, normalized, loaded_config),
+        check_purpose(effective_request, loaded_config),
+        check_corridor_risk(effective_request, loaded_config),
+        check_sanctions(effective_request, loaded_watchlist, loaded_config),
+        *run_behavioural_detectors(
+            effective_request, normalized, effective_history, loaded_config
+        ),
     ]
 
     return Decision(
@@ -162,6 +175,7 @@ def evaluate(
 def safe_evaluate(
     raw_input: str | bytes | Mapping[str, Any],
     *,
+    history: CustomerHistory | None = None,
     config: dict[str, Any] | None = None,
     watchlist: list[WatchlistEntry] | None = None,
 ) -> Decision | InputErrorResponse:
@@ -206,4 +220,4 @@ def safe_evaluate(
             errors=formatted_errors,
         )
 
-    return evaluate(request, config=config, watchlist=watchlist)
+    return evaluate(request, history=history, config=config, watchlist=watchlist)

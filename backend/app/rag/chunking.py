@@ -88,6 +88,17 @@ def build_template_context(rules_config: dict[str, Any]) -> dict[str, str]:
         "structuring.window_threshold_inr": format_inr(
             review_thr["structuring_window_threshold_inr"]["value"]
         ),
+        "behavioural.new_beneficiary_high_value_inr": format_inr(
+            review_thr["new_beneficiary_high_value_inr"]["value"]
+        ),
+        "behavioural.round_trip_window_days": str(review_thr["round_trip_window_days"]["value"]),
+        "behavioural.round_trip_tolerance_pct": str(
+            review_thr["round_trip_tolerance_pct"]["value"]
+        ),
+        "behavioural.round_trip_min_inr": format_inr(review_thr["round_trip_min_inr"]["value"]),
+        "behavioural.corridor_change_min_history": str(
+            review_thr["corridor_change_min_history"]["value"]
+        ),
     }
 
     for rule_id, weights in rules_config.get("risk_weights", {}).items():

@@ -7,6 +7,10 @@ from typing import Any
 def format_eval_report(summary: dict[str, Any]) -> str:
     """Render evaluation metrics, category breakdown, and failure details to Markdown."""
     timestamp = datetime.now(tz=UTC).strftime("%Y-%m-%d %H:%M:%S UTC")
+    tiers = summary.get("tier_distribution", {})
+    t0_cnt, t1_cnt = tiers.get("TIER_0", 0), tiers.get("TIER_1", 0)
+    saved_cnt = summary.get("llm_calls_saved", 0)
+    red_pct = summary.get("llm_call_reduction_pct", 0.0)
     lines = [
         "# FinAudit Evaluation Report",
         "",
@@ -28,6 +32,8 @@ def format_eval_report(summary: dict[str, Any]) -> str:
         f"| P95 Latency (ms) | {summary['p95_latency_ms']:.3f} |",
         f"| Mean LLM Calls / Case | {summary['mean_llm_calls_per_case']:.2f} |",
         f"| Total LLM Calls Spent | {summary.get('total_llm_calls', 0)} |",
+        f"| Tier Distribution (TIER_0 / TIER_1) | {t0_cnt} / {t1_cnt} |",
+        f"| Tier 0 LLM Call Reduction | {red_pct:.2f}% ({saved_cnt} cases) |",
     ]
 
     if summary["mode"] == "full":

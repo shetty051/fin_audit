@@ -27,8 +27,14 @@
   "review_thresholds_inr": {
     "structuring_window_threshold_inr": { "value": "850000.00", "needs_verification": true },
     "structuring_lookback_days": { "value": 7, "needs_verification": true },
+    "structuring_min_tx_count": { "value": 2, "needs_verification": true },
     "velocity_window_hours": { "value": 24, "needs_verification": true },
     "velocity_max_tx_count": { "value": 5, "needs_verification": true },
+    "new_beneficiary_high_value_inr": { "value": "2500000.00", "needs_verification": true },
+    "round_trip_window_days": { "value": 14, "needs_verification": true },
+    "round_trip_tolerance_pct": { "value": 10, "needs_verification": true },
+    "round_trip_min_inr": { "value": "50000.00", "needs_verification": true },
+    "corridor_change_min_history": { "value": 3, "needs_verification": true },
     "high_value_review_threshold_inr": { "value": "5000000.00", "needs_verification": true }
   },
   "purpose_catalogue": {
@@ -128,6 +134,9 @@
     "SAN-001": { "pass": 0, "warn": 25, "fail": 60, "needs_verification": true },
     "SAN-002": { "pass": 0, "warn": 25, "fail": 60, "needs_verification": true },
     "VEL-001": { "pass": 0, "warn": 20, "fail": 40, "needs_verification": true },
-    "STR-001": { "pass": 0, "warn": 25, "fail": 50, "needs_verification": true }
+    "STR-001": { "pass": 0, "warn": 25, "fail": 50, "needs_verification": true },
+    "BEN-001": { "pass": 0, "warn": 20, "fail": 40, "needs_verification": true },
+    "RND-001": { "pass": 0, "warn": 25, "fail": 50, "needs_verification": true },
+    "COR-002": { "pass": 0, "warn": 15, "fail": 35, "needs_verification": true }
   }
 }

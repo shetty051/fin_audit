@@ -107,6 +107,10 @@ def build_eval_summary(
     ]
 
     denom = max(1, len(completed_rows))
+    tier0_count = sum(1 for r in records if r.get("tier") == "TIER_0")
+    tier1_count = sum(1 for r in records if r.get("tier") == "TIER_1")
+    llm_call_reduction_pct = round(100.0 * tier0_count / max(1, len(records)), 2)
+
     return {
         "mode": mode,
         "total_cases": len(records),
@@ -117,6 +121,9 @@ def build_eval_summary(
             100.0 * sum(1 for r in records if r["passed"]) / max(1, len(records)), 2
         ),
         "verdict_accuracy_by_category": cat_summary,
+        "tier_distribution": {"TIER_0": tier0_count, "TIER_1": tier1_count},
+        "llm_calls_saved": tier0_count,
+        "llm_call_reduction_pct": llm_call_reduction_pct,
         "sanctions_false_negatives": sum(r["sanctions_fn"] for r in records),
         "false_positive_rate_clean_names": round(
             100.0 * sum(r["clean_fp"] for r in clean_rows) / max(1, len(clean_rows)), 2

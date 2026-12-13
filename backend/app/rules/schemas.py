@@ -7,6 +7,7 @@ aggregated decision (`Decision`), and structured error response
 """
 
 from dataclasses import dataclass
+from datetime import datetime
 from decimal import Decimal
 from typing import Annotated, Any, Literal
 
@@ -123,6 +124,31 @@ class NormalizedAmounts:
     fx_rate_used: Decimal
     usd_fx_rate_to_inr: Decimal
     fx_table_date: str
+
+
+@dataclass(frozen=True)
+class HistoricalTransfer:
+    """Persisted historical transfer record passed into behavioural detectors."""
+
+    request_id: str
+    direction: Literal["outward", "inward"]
+    amount_inr: Decimal
+    amount_usd: Decimal
+    beneficiary_name: str
+    beneficiary_country: str
+    status: str
+    created_at: datetime
+
+
+@dataclass(frozen=True)
+class CustomerHistory:
+    """Database-derived customer utilization and transfer history."""
+
+    fy_to_date_usd: Decimal = Decimal("0.00")
+    recent_transfers: tuple[HistoricalTransfer, ...] = ()
+    known_beneficiaries: frozenset[str] = frozenset()
+    prior_countries: frozenset[str] = frozenset()
+    as_of: datetime | None = None
 
 
 class CheckResult(BaseModel):

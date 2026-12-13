@@ -53,7 +53,7 @@ def test_offline_mode_logs_loud_warning_and_exposes_degraded_flag(
 
     assert result.degraded is True
     assert result.embedding_mode == "offline"
-    assert result.chunk_count == 8
+    assert result.chunk_count == 11
     assert "DEGRADED EMBEDDING MODE ACTIVE" in caplog.text
 
 

@@ -67,6 +67,10 @@ class Settings(BaseSettings):
         default=BACKEND_DIR / "data" / "finaudit.db",
         description="Path to the local SQLite database for transactions and audit logs.",
     )
+    database_url: str = Field(
+        default="",
+        description="Optional SQLAlchemy DATABASE_URL override (defaults to sqlite_db_path).",
+    )
     chroma_persist_dir: Path = Field(
         default=BACKEND_DIR / "data" / "chroma_data",
         description="Directory where Chroma vector embeddings are persisted.",
@@ -190,6 +194,17 @@ class Settings(BaseSettings):
         default=1_048_576,
         ge=1024,
         description="Maximum accepted HTTP request payload size in bytes.",
+    )
+    batch_max_rows: int = Field(
+        default=1000,
+        ge=1,
+        description="Maximum number of rows accepted by batch CSV processing.",
+    )
+    batch_concurrency: int = Field(
+        default=4,
+        ge=1,
+        le=32,
+        description="Bounded worker thread count for batch CSV processing.",
     )
 
     # Feature flags

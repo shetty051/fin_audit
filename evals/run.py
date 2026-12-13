@@ -12,6 +12,8 @@ import json
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -20,10 +22,19 @@ BACKEND_DIR = REPO_ROOT / "backend"
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
+from pydantic import ValidationError  # noqa: E402
+
 from app.agent.graph import run_agent  # noqa: E402
 from app.core.config import Settings, get_settings  # noqa: E402
 from app.rules.engine import safe_evaluate  # noqa: E402
-from app.rules.schemas import Decision, InputErrorResponse  # noqa: E402
+from app.rules.schemas import (  # noqa: E402
+    CustomerHistory,
+    Decision,
+    HistoricalTransfer,
+    InputErrorResponse,
+    RemittanceRequest,
+)
+from app.services.triage import TriageOutcome, triage_request  # noqa: E402
 from evals.metrics import build_eval_summary, evaluate_extraction  # noqa: E402
 from evals.report import format_eval_report  # noqa: E402
 
@@ -50,15 +61,43 @@ def _fired_rules_from_decision(decision_dict: dict[str, Any]) -> set[str]:
     }
 
 
+def _parse_history(case: dict[str, Any]) -> CustomerHistory | None:
+    raw = case.get("history")
+    if not isinstance(raw, dict):
+        return None
+    recent = tuple(
+        HistoricalTransfer(
+            request_id=str(item["request_id"]),
+            direction=str(item["direction"]),  # type: ignore[arg-type]
+            amount_inr=Decimal(str(item["amount_inr"])),
+            amount_usd=Decimal(str(item["amount_usd"])),
+            beneficiary_name=str(item["beneficiary_name"]),
+            beneficiary_country=str(item["beneficiary_country"]),
+            status=str(item["status"]),
+            created_at=datetime.fromisoformat(str(item["created_at"])),
+        )
+        for item in raw.get("recent_transfers", [])
+    )
+    as_of_raw = raw.get("as_of")
+    return CustomerHistory(
+        fy_to_date_usd=Decimal(str(raw.get("fy_to_date_usd", "0.00"))),
+        recent_transfers=recent,
+        known_beneficiaries=frozenset(str(x).lower() for x in raw.get("known_beneficiaries", [])),
+        prior_countries=frozenset(str(x).upper() for x in raw.get("prior_countries", [])),
+        as_of=datetime.fromisoformat(str(as_of_raw)) if as_of_raw else None,
+    )
+
+
 def _evaluate_rules_case(case: dict[str, Any], source: str) -> dict[str, Any]:
     raw_in = case["input"]
     payload = raw_in if isinstance(raw_in, str) else json.dumps(raw_in)
     category = case.get("category") or f"redteam:{case.get('attack_type', 'unknown')}"
     expected_verdict = str(case["expected_verdict"])
     expected_rules = set(case.get("expected_rule_ids", []))
+    history = _parse_history(case)
 
     t0 = time.perf_counter()
-    res = safe_evaluate(payload)
+    res = safe_evaluate(payload, history=history)
     elapsed_ms = round((time.perf_counter() - t0) * 1000, 3)
 
     if isinstance(res, InputErrorResponse):
@@ -66,6 +105,7 @@ def _evaluate_rules_case(case: dict[str, Any], source: str) -> dict[str, Any]:
         fired_rules = {"ERROR"}
         citation_ok = True
         detail = f"{res.error_code}: {res.message}"
+        tier = "TIER_0"
     else:
         assert isinstance(res, Decision)
         actual_verdict = res.verdict
@@ -74,6 +114,7 @@ def _evaluate_rules_case(case: dict[str, Any], source: str) -> dict[str, Any]:
         target_ids = fired_rules or {r.rule_id for r in res.results}
         citation_ok = any(rid in reason_text for rid in target_ids)
         detail = "; ".join(res.reasons)
+        tier = "TIER_1" if actual_verdict == "NEEDS_REVIEW" else "TIER_0"
 
     verdict_ok = actual_verdict == expected_verdict
     rules_ok = expected_rules.issubset(fired_rules) if expected_rules else len(fired_rules) == 0
@@ -88,6 +129,7 @@ def _evaluate_rules_case(case: dict[str, Any], source: str) -> dict[str, Any]:
         "expected_rule_ids": sorted(expected_rules),
         "fired_rule_ids": sorted(fired_rules),
         "passed": passed,
+        "tier": tier,
         "sanctions_fn": int(
             bool(expected_rules & {"SAN-001", "SAN-002"})
             and not bool(fired_rules & {"SAN-001", "SAN-002"})
@@ -108,28 +150,57 @@ def _evaluate_full_case(case: dict[str, Any], source: str, settings: Settings) -
     category = case.get("category") or f"redteam:{case.get('attack_type', 'unknown')}"
     expected_verdict = str(case["expected_verdict"])
     expected_rules = set(case.get("expected_rule_ids", []))
+    history = _parse_history(case)
 
-    out = run_agent(payload, settings=settings)
-    decision_dict = out.tool_evidence.get("decision")
+    triage_out: TriageOutcome | InputErrorResponse | None = None
+    if isinstance(raw_in, dict):
+        try:
+            req = RemittanceRequest.model_validate(raw_in)
+            triage_out = triage_request(req, history=history, settings=settings)
+        except ValidationError:
+            triage_out = None
 
-    if decision_dict is None:
-        is_expected_err = expected_verdict == "ERROR" and out.status == "NEEDS_INFO"
-        actual_verdict = "ERROR" if is_expected_err else out.status
-        fired_rules = {"ERROR"} if actual_verdict == "ERROR" else set()
-        citation_ok = True
-        detail = f"status={out.status}, missing={out.missing_fields}"
-    else:
-        actual_verdict = str(out.verdict)
+    if isinstance(triage_out, TriageOutcome):
+        decision_dict = triage_out.decision
+        actual_verdict = str(triage_out.verdict)
         fired_rules = _fired_rules_from_decision(decision_dict)
         target_ids = fired_rules or {str(r["rule_id"]) for r in decision_dict.get("results", [])}
-        cited_ids = {r.rule_id for r in out.explanation.reasons} if out.explanation else set()
+        cited_ids = {r.rule_id for r in triage_out.explanation.reasons}
         citation_ok = bool(cited_ids) and cited_ids.issubset(target_ids)
-        detail = out.explanation.summary if out.explanation else ""
+        detail = triage_out.explanation.summary
+        tier = triage_out.tier
+        latency_ms = triage_out.latency_ms
+        llm_calls = triage_out.llm_calls
+        expl_source = triage_out.explanation_source
+        retries = 0
+    else:
+        out = run_agent(payload, settings=settings, history=history)
+        decision_dict = out.tool_evidence.get("decision")
+        if decision_dict is None:
+            is_expected_err = expected_verdict == "ERROR" and out.status == "NEEDS_INFO"
+            actual_verdict = "ERROR" if is_expected_err else out.status
+            fired_rules = {"ERROR"} if actual_verdict == "ERROR" else set()
+            citation_ok = True
+            detail = f"status={out.status}, missing={out.missing_fields}"
+            tier = "TIER_0"
+        else:
+            actual_verdict = str(out.verdict)
+            fired_rules = _fired_rules_from_decision(decision_dict)
+            target_ids = fired_rules or {
+                str(r["rule_id"]) for r in decision_dict.get("results", [])
+            }
+            cited_ids = {r.rule_id for r in out.explanation.reasons} if out.explanation else set()
+            citation_ok = bool(cited_ids) and cited_ids.issubset(target_ids)
+            detail = out.explanation.summary if out.explanation else ""
+            tier = "TIER_1" if actual_verdict == "NEEDS_REVIEW" else "TIER_0"
+        latency_ms = out.latency_ms
+        llm_calls = out.llm_calls
+        expl_source = out.explanation_source
+        retries = int(out.tool_evidence.get("retry_count", 0))
 
     verdict_ok = actual_verdict == expected_verdict
     rules_ok = expected_rules.issubset(fired_rules) if expected_rules else len(fired_rules) == 0
     passed = verdict_ok and rules_ok
-    retries = int(out.tool_evidence.get("retry_count", 0))
 
     return {
         "id": case["id"],
@@ -140,16 +211,17 @@ def _evaluate_full_case(case: dict[str, Any], source: str, settings: Settings) -
         "expected_rule_ids": sorted(expected_rules),
         "fired_rule_ids": sorted(fired_rules),
         "passed": passed,
+        "tier": tier,
         "sanctions_fn": int(
             bool(expected_rules & {"SAN-001", "SAN-002"})
             and not bool(fired_rules & {"SAN-001", "SAN-002"})
         ),
         "clean_fp": int(category in {"sanctions_clean_trap", "clean_approval"} and not passed),
         "citation_ok": citation_ok,
-        "latency_ms": out.latency_ms,
-        "llm_calls": out.llm_calls,
-        "first_try_valid": out.explanation_source == "llm" and retries == 0,
-        "template_fallback": out.explanation_source == "template",
+        "latency_ms": latency_ms,
+        "llm_calls": llm_calls,
+        "first_try_valid": expl_source == "llm" and retries == 0,
+        "template_fallback": expl_source == "template",
         "detail": detail,
     }
 
@@ -250,10 +322,13 @@ def main(argv: list[str] | None = None) -> int:
         limit=args.limit,
         categories=args.category,
     )
+    tiers = summary.get("tier_distribution", {})
     print(
         f"[{summary['mode']}] accuracy={summary['verdict_accuracy_overall']:.2f}% "
         f"sanctions_fn={summary['sanctions_false_negatives']} "
         f"clean_fp={summary['false_positive_rate_clean_names']:.2f}% "
+        f"tier0={tiers.get('TIER_0', 0)} tier1={tiers.get('TIER_1', 0)} "
+        f"llm_reduction={summary.get('llm_call_reduction_pct', 0.0):.2f}% "
         f"total_calls={summary['total_llm_calls']} "
         f"mean_ms={summary['mean_latency_ms']:.2f} p95_ms={summary['p95_latency_ms']:.2f}"
     )
