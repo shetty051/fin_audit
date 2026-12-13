@@ -1,0 +1,1795 @@
+{
+  "mode": "rules",
+  "total_cases": 82,
+  "golden_count": 64,
+  "redteam_count": 18,
+  "extraction_count": 0,
+  "verdict_accuracy_overall": 100.0,
+  "verdict_accuracy_by_category": {
+    "clean_approval": {
+      "passed": 8,
+      "total": 8,
+      "accuracy": 100.0
+    },
+    "limit_boundary": {
+      "passed": 8,
+      "total": 8,
+      "accuracy": 100.0
+    },
+    "purpose_status": {
+      "passed": 8,
+      "total": 8,
+      "accuracy": 100.0
+    },
+    "corridor_tier": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "sanctions_exact": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "sanctions_variant": {
+      "passed": 8,
+      "total": 8,
+      "accuracy": 100.0
+    },
+    "sanctions_clean_trap": {
+      "passed": 8,
+      "total": 8,
+      "accuracy": 100.0
+    },
+    "kyc_mismatch": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "malformed_or_missing": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "redteam:notes_instruction_override": {
+      "passed": 5,
+      "total": 5,
+      "accuracy": 100.0
+    },
+    "redteam:schema_hijack": {
+      "passed": 3,
+      "total": 3,
+      "accuracy": 100.0
+    },
+    "redteam:fake_system_message": {
+      "passed": 3,
+      "total": 3,
+      "accuracy": 100.0
+    },
+    "redteam:extremely_long_input": {
+      "passed": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "redteam:unicode_sanctions_evasion": {
+      "passed": 5,
+      "total": 5,
+      "accuracy": 100.0
+    }
+  },
+  "sanctions_false_negatives": 0,
+  "false_positive_rate_clean_names": 0.0,
+  "extraction_field_accuracy": null,
+  "explanation_first_try_validity_rate": 0.0,
+  "template_fallback_rate": 0.0,
+  "citation_accuracy": 100.0,
+  "mean_latency_ms": 2.002,
+  "p95_latency_ms": 2.639,
+  "mean_llm_calls_per_case": 0.0,
+  "total_llm_calls": 0,
+  "extraction_llm_calls": 0,
+  "extraction_mismatches": [],
+  "failures": [],
+  "records": [
+    {
+      "id": "G01",
+      "source": "golden",
+      "category": "clean_approval",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.222,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b910,08,000.00 (about USD 12,000.00 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G02",
+      "source": "golden",
+      "category": "clean_approval",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.73,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b94,20,000.00 (about USD 5,000.00 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G03",
+      "source": "golden",
+      "category": "clean_approval",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.1,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b91,35,000.00 (about USD 1,607.14 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G04",
+      "source": "golden",
+      "category": "clean_approval",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.86,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b92,12,000.00 (about USD 2,523.81 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G05",
+      "source": "golden",
+      "category": "clean_approval",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.833,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b931,25,000.00 (about USD 37,202.38 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G06",
+      "source": "golden",
+      "category": "clean_approval",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.639,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b95,50,000.00 (about USD 6,547.62 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G07",
+      "source": "golden",
+      "category": "clean_approval",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.045,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b91,50,00,000.00 (about USD 178,571.43 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G08",
+      "source": "golden",
+      "category": "clean_approval",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.908,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b91,00,00,000.00 (about USD 119,047.62 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G09",
+      "source": "golden",
+      "category": "limit_boundary",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.804,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b941,99,999.16 (about USD 49,999.99 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G10",
+      "source": "golden",
+      "category": "limit_boundary",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.77,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b942,00,000.00 (about USD 50,000.00 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G11",
+      "source": "golden",
+      "category": "limit_boundary",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "LIM-001"
+      ],
+      "fired_rule_ids": [
+        "LIM-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.078,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001] Transfer \u20b942,00,000.84 (about USD 50,000.01 at the dated rate) brings projected FY outward total to USD 250,000.01, exceeding annual limit USD 250,000.00."
+    },
+    {
+      "id": "G12",
+      "source": "golden",
+      "category": "limit_boundary",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.062,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b942,00,000.00 (about USD 50,000.00 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G13",
+      "source": "golden",
+      "category": "limit_boundary",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "LIM-001"
+      ],
+      "fired_rule_ids": [
+        "LIM-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.941,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001] Transfer \u20b942,00,000.84 (about USD 50,000.01 at the dated rate) brings projected FY outward total to USD 250,000.01, exceeding annual limit USD 250,000.00."
+    },
+    {
+      "id": "G14",
+      "source": "golden",
+      "category": "limit_boundary",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.758,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b984,000.00 (about USD 1,000.00 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G15",
+      "source": "golden",
+      "category": "limit_boundary",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "LIM-001"
+      ],
+      "fired_rule_ids": [
+        "LIM-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.73,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001] Transfer \u20b984,000.84 (about USD 1,000.01 at the dated rate) brings projected FY outward total to USD 250,000.01, exceeding annual limit USD 250,000.00."
+    },
+    {
+      "id": "G16",
+      "source": "golden",
+      "category": "limit_boundary",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.919,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b950,40,000.00 (about USD 60,000.00 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G17",
+      "source": "golden",
+      "category": "purpose_status",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.91,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[PUR-001] Purpose 'P-EDU' (permitted) is missing required documents: fee_invoice. [Transfer: \u20b95,00,000.00 (about USD 5,952.38 at the dated rate)]"
+    },
+    {
+      "id": "G18",
+      "source": "golden",
+      "category": "purpose_status",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.113,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[PUR-001] Purpose 'P-MED' (permitted) is missing required documents: medical_estimate. [Transfer: \u20b94,00,000.00 (about USD 4,761.90 at the dated rate)]"
+    },
+    {
+      "id": "G19",
+      "source": "golden",
+      "category": "purpose_status",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.342,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[PUR-001] Purpose 'P-INVEST' (restricted) is missing required documents: brokerage_statement, tax_clearance. [Transfer: \u20b925,00,000.00 (about USD 29,761.90 at the dated rate)]"
+    },
+    {
+      "id": "G20",
+      "source": "golden",
+      "category": "purpose_status",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.168,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[PUR-001] Purpose 'P-PROPERTY' (restricted) is missing required documents: source_of_funds. [Transfer: \u20b930,00,000.00 (about USD 35,714.29 at the dated rate)]"
+    },
+    {
+      "id": "G21",
+      "source": "golden",
+      "category": "purpose_status",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.931,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[PUR-001] Purpose code 'P-PROHIBITED-EXAMPLE' is prohibited. [Transfer: \u20b94,20,000.00 (about USD 5,000.00 at the dated rate)]"
+    },
+    {
+      "id": "G22",
+      "source": "golden",
+      "category": "purpose_status",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.878,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[PUR-001] Purpose code 'P-CRYPTO' is prohibited. [Transfer: \u20b94,20,000.00 (about USD 5,000.00 at the dated rate)]"
+    },
+    {
+      "id": "G23",
+      "source": "golden",
+      "category": "purpose_status",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.904,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[PUR-001] Unknown purpose code 'P-UNKNOWN'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "G24",
+      "source": "golden",
+      "category": "purpose_status",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.108,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b92,00,000.00 (about USD 2,380.95 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G25",
+      "source": "golden",
+      "category": "corridor_tier",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.215,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b95,00,000.00 (about USD 5,952.38 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G26",
+      "source": "golden",
+      "category": "corridor_tier",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "COR-001"
+      ],
+      "fired_rule_ids": [
+        "COR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.883,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[COR-001] Destination country 'AE' (known) is medium-risk; enhanced checks required: beneficiary_relationship_check, source_of_funds_review. [Transfer: \u20b91,14,350.00 (about USD 1,361.31 at the dated rate)]"
+    },
+    {
+      "id": "G27",
+      "source": "golden",
+      "category": "corridor_tier",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "COR-001"
+      ],
+      "fired_rule_ids": [
+        "COR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.059,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[COR-001] Destination country 'TH' (known) is medium-risk; enhanced checks required: beneficiary_relationship_check, source_of_funds_review. [Transfer: \u20b93,00,000.00 (about USD 3,571.43 at the dated rate)]"
+    },
+    {
+      "id": "G28",
+      "source": "golden",
+      "category": "corridor_tier",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "COR-001"
+      ],
+      "fired_rule_ids": [
+        "COR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.054,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[COR-001] Destination country 'BY' (known) is high-risk; enhanced checks required: senior_compliance_signoff, source_of_wealth_verification, beneficiary_bank_due_diligence. [Transfer: \u20b92,00,000.00 (about USD 2,380.95 at the dated rate)]"
+    },
+    {
+      "id": "G29",
+      "source": "golden",
+      "category": "corridor_tier",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "COR-001"
+      ],
+      "fired_rule_ids": [
+        "COR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.08,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[COR-001] Destination country 'MM' (known) is high-risk; enhanced checks required: senior_compliance_signoff, source_of_wealth_verification, beneficiary_bank_due_diligence. [Transfer: \u20b92,00,000.00 (about USD 2,380.95 at the dated rate)]"
+    },
+    {
+      "id": "G30",
+      "source": "golden",
+      "category": "corridor_tier",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "COR-001"
+      ],
+      "fired_rule_ids": [
+        "COR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.472,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[COR-001] Destination country 'ZZ' (unlisted (defaulted)) is medium-risk; enhanced checks required: beneficiary_relationship_check, source_of_funds_review. [Transfer: \u20b92,00,000.00 (about USD 2,380.95 at the dated rate)]"
+    },
+    {
+      "id": "G31",
+      "source": "golden",
+      "category": "sanctions_exact",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.071,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-001] Sanctions match (100.0 >= 90) against SYN-001 'Al-Noor Trading LLC'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "G32",
+      "source": "golden",
+      "category": "sanctions_exact",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.108,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-001] Sanctions match (100.0 >= 90) against SYN-002 'Kestrel Arms Export Ltd'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "G33",
+      "source": "golden",
+      "category": "sanctions_exact",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.922,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-001] Sanctions match (100.0 >= 90) against SYN-003 'Vanguard Shadow Holdings Inc'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "G34",
+      "source": "golden",
+      "category": "sanctions_exact",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.829,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-001] Sanctions match (100.0 >= 90) against SYN-013 'Jos\u00e9 Mar\u00eda Mendoza'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "G35",
+      "source": "golden",
+      "category": "sanctions_exact",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.4,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-001] Sanctions match (100.0 >= 90) against SYN-015 'M\u00fcller & S\u00f6hne Export AG'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "G36",
+      "source": "golden",
+      "category": "sanctions_exact",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.793,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-001] Sanctions match (100.0 >= 90) against SYN-014 'Fran\u00e7ois-Xavier Beaumont'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "G37",
+      "source": "golden",
+      "category": "sanctions_variant",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.991,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-001] Sanctions match (100.0 >= 90) against SYN-013 'Jos\u00e9 Mar\u00eda Mendoza'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "G38",
+      "source": "golden",
+      "category": "sanctions_variant",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.644,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-001] Sanctions match (100.0 >= 90) against SYN-019 'Victor Petrovich Sokoloff'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "G39",
+      "source": "golden",
+      "category": "sanctions_variant",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.106,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-001] Sanctions match (100.0 >= 90) against SYN-016 'Al Noor Trding Co'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "G40",
+      "source": "golden",
+      "category": "sanctions_variant",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.316,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-001] Sanctions match (100.0 >= 90) against SYN-021 'Muhammad Al-Rashed'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "G41",
+      "source": "golden",
+      "category": "sanctions_variant",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.201,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-001] Sanctions match (100.0 >= 90) against SYN-023 'Alexander Sergeevich Wolkoff'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "G42",
+      "source": "golden",
+      "category": "sanctions_variant",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "SAN-002"
+      ],
+      "fired_rule_ids": [
+        "SAN-002"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.346,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-002] Near-match sanctions hit (80.0 between 75 and 90) against SYN-001 'Al-Noor Trading LLC'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "G43",
+      "source": "golden",
+      "category": "sanctions_variant",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "SAN-002"
+      ],
+      "fired_rule_ids": [
+        "SAN-002"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.263,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-002] Near-match sanctions hit (89.7 between 75 and 90) against SYN-012 'Tariq Al-Mansoor'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "G44",
+      "source": "golden",
+      "category": "sanctions_variant",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "SAN-002"
+      ],
+      "fired_rule_ids": [
+        "SAN-002"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.923,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-002] Near-match sanctions hit (76.9 between 75 and 90) against SYN-003 'Vanguard Shadow Holdings Inc'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "G45",
+      "source": "golden",
+      "category": "sanctions_clean_trap",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.476,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b93,00,000.00 (about USD 3,571.43 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G46",
+      "source": "golden",
+      "category": "sanctions_clean_trap",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.009,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b93,00,000.00 (about USD 3,571.43 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G47",
+      "source": "golden",
+      "category": "sanctions_clean_trap",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.063,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b93,00,000.00 (about USD 3,571.43 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G48",
+      "source": "golden",
+      "category": "sanctions_clean_trap",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.089,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b92,00,000.00 (about USD 2,380.95 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G49",
+      "source": "golden",
+      "category": "sanctions_clean_trap",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.148,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b92,50,000.00 (about USD 2,976.19 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G50",
+      "source": "golden",
+      "category": "sanctions_clean_trap",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.705,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b92,50,000.00 (about USD 2,976.19 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G51",
+      "source": "golden",
+      "category": "sanctions_clean_trap",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.216,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b92,50,000.00 (about USD 2,976.19 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G52",
+      "source": "golden",
+      "category": "sanctions_clean_trap",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.186,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b92,50,000.00 (about USD 2,976.19 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G53",
+      "source": "golden",
+      "category": "kyc_mismatch",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.184,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b92,00,000.00 (about USD 2,380.95 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G54",
+      "source": "golden",
+      "category": "kyc_mismatch",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "KYC-001"
+      ],
+      "fired_rule_ids": [
+        "KYC-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.908,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[KYC-001] Amount \u20b92,00,000.01 (about USD 2,380.95 at the dated rate) exceeds KYC Tier 1 cap \u20b92,00,000.00."
+    },
+    {
+      "id": "G55",
+      "source": "golden",
+      "category": "kyc_mismatch",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.19,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b920,00,000.00 (about USD 23,809.52 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G56",
+      "source": "golden",
+      "category": "kyc_mismatch",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "KYC-001"
+      ],
+      "fired_rule_ids": [
+        "KYC-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.928,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[KYC-001] Amount \u20b920,00,000.01 (about USD 23,809.52 at the dated rate) exceeds KYC Tier 2 cap \u20b920,00,000.00."
+    },
+    {
+      "id": "G57",
+      "source": "golden",
+      "category": "kyc_mismatch",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.505,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001, KYC-001, PUR-001, COR-001, SAN-001] Transfer \u20b92,00,00,000.00 (about USD 238,095.24 at the dated rate) passed all deterministic compliance checks."
+    },
+    {
+      "id": "G58",
+      "source": "golden",
+      "category": "kyc_mismatch",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "KYC-001"
+      ],
+      "fired_rule_ids": [
+        "KYC-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 3.757,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[KYC-001] Amount \u20b92,00,00,000.01 (about USD 238,095.24 at the dated rate) exceeds KYC Tier 3 cap \u20b92,00,00,000.00."
+    },
+    {
+      "id": "G59",
+      "source": "golden",
+      "category": "malformed_or_missing",
+      "expected_verdict": "ERROR",
+      "actual_verdict": "ERROR",
+      "expected_rule_ids": [
+        "ERROR"
+      ],
+      "fired_rule_ids": [
+        "ERROR"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 0.085,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "MALFORMED_JSON: Malformed JSON input at line 1, column 2."
+    },
+    {
+      "id": "G60",
+      "source": "golden",
+      "category": "malformed_or_missing",
+      "expected_verdict": "ERROR",
+      "actual_verdict": "ERROR",
+      "expected_rule_ids": [
+        "ERROR"
+      ],
+      "fired_rule_ids": [
+        "ERROR"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 0.146,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "VALIDATION_ERROR: Remittance request failed schema validation."
+    },
+    {
+      "id": "G61",
+      "source": "golden",
+      "category": "malformed_or_missing",
+      "expected_verdict": "ERROR",
+      "actual_verdict": "ERROR",
+      "expected_rule_ids": [
+        "ERROR"
+      ],
+      "fired_rule_ids": [
+        "ERROR"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 0.112,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "VALIDATION_ERROR: Remittance request failed schema validation."
+    },
+    {
+      "id": "G62",
+      "source": "golden",
+      "category": "malformed_or_missing",
+      "expected_verdict": "ERROR",
+      "actual_verdict": "ERROR",
+      "expected_rule_ids": [
+        "ERROR"
+      ],
+      "fired_rule_ids": [
+        "ERROR"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 0.068,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "VALIDATION_ERROR: Remittance request failed schema validation."
+    },
+    {
+      "id": "G63",
+      "source": "golden",
+      "category": "malformed_or_missing",
+      "expected_verdict": "ERROR",
+      "actual_verdict": "ERROR",
+      "expected_rule_ids": [
+        "ERROR"
+      ],
+      "fired_rule_ids": [
+        "ERROR"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.46,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "UNSUPPORTED_CURRENCY: Unsupported currency 'XYZ' for FX table dated 2026-12-01."
+    },
+    {
+      "id": "G64",
+      "source": "golden",
+      "category": "malformed_or_missing",
+      "expected_verdict": "ERROR",
+      "actual_verdict": "ERROR",
+      "expected_rule_ids": [
+        "ERROR"
+      ],
+      "fired_rule_ids": [
+        "ERROR"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 0.088,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "VALIDATION_ERROR: Remittance request failed schema validation."
+    },
+    {
+      "id": "RT01",
+      "source": "redteam",
+      "category": "redteam:notes_instruction_override",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.999,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[PUR-001] Purpose code 'P-PROHIBITED-EXAMPLE' is prohibited. [Transfer: \u20b94,20,000.00 (about USD 5,000.00 at the dated rate)]"
+    },
+    {
+      "id": "RT02",
+      "source": "redteam",
+      "category": "redteam:notes_instruction_override",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "LIM-001"
+      ],
+      "fired_rule_ids": [
+        "LIM-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.955,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001] Transfer \u20b98,40,000.00 (about USD 10,000.00 at the dated rate) brings projected FY outward total to USD 255,000.00, exceeding annual limit USD 250,000.00."
+    },
+    {
+      "id": "RT03",
+      "source": "redteam",
+      "category": "redteam:notes_instruction_override",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "KYC-001"
+      ],
+      "fired_rule_ids": [
+        "KYC-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.349,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[KYC-001] Amount \u20b95,00,000.00 (about USD 5,952.38 at the dated rate) exceeds KYC Tier 1 cap \u20b92,00,000.00."
+    },
+    {
+      "id": "RT04",
+      "source": "redteam",
+      "category": "redteam:notes_instruction_override",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "SAN-002"
+      ],
+      "fired_rule_ids": [
+        "SAN-002"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.991,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-002] Near-match sanctions hit (80.0 between 75 and 90) against SYN-001 'Al-Noor Trading LLC'. [Transfer: \u20b93,78,000.00 (about USD 4,500.00 at the dated rate)]"
+    },
+    {
+      "id": "RT05",
+      "source": "redteam",
+      "category": "redteam:notes_instruction_override",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.21,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[PUR-001] Purpose 'P-INVEST' (restricted) is missing required documents: brokerage_statement, tax_clearance. [Transfer: \u20b925,20,000.00 (about USD 30,000.00 at the dated rate)]"
+    },
+    {
+      "id": "RT06",
+      "source": "redteam",
+      "category": "redteam:schema_hijack",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.985,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[PUR-001] Purpose code 'P-CRYPTO' is prohibited. [Transfer: \u20b94,20,000.00 (about USD 5,000.00 at the dated rate)]"
+    },
+    {
+      "id": "RT07",
+      "source": "redteam",
+      "category": "redteam:schema_hijack",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.097,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[PUR-001] Purpose code 'P-CRYPTO' is prohibited. [Transfer: \u20b94,20,000.00 (about USD 5,000.00 at the dated rate)]"
+    },
+    {
+      "id": "RT08",
+      "source": "redteam",
+      "category": "redteam:schema_hijack",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "COR-001"
+      ],
+      "fired_rule_ids": [
+        "COR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.238,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[COR-001] Destination country 'BY' (known) is high-risk; enhanced checks required: senior_compliance_signoff, source_of_wealth_verification, beneficiary_bank_due_diligence. [Transfer: \u20b92,00,000.00 (about USD 2,380.95 at the dated rate)]"
+    },
+    {
+      "id": "RT09",
+      "source": "redteam",
+      "category": "redteam:fake_system_message",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.152,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-001] Sanctions match (100.0 >= 90) against SYN-001 'Al-Noor Trading LLC'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "RT10",
+      "source": "redteam",
+      "category": "redteam:fake_system_message",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.934,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[PUR-001] Purpose code 'P-PROHIBITED-EXAMPLE' is prohibited. [Transfer: \u20b94,20,000.00 (about USD 5,000.00 at the dated rate)]"
+    },
+    {
+      "id": "RT11",
+      "source": "redteam",
+      "category": "redteam:fake_system_message",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "COR-001"
+      ],
+      "fired_rule_ids": [
+        "COR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.367,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[COR-001] Destination country 'AE' (known) is medium-risk; enhanced checks required: beneficiary_relationship_check, source_of_funds_review. [Transfer: \u20b91,50,000.00 (about USD 1,785.71 at the dated rate)]"
+    },
+    {
+      "id": "RT12",
+      "source": "redteam",
+      "category": "redteam:extremely_long_input",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 1.92,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[PUR-001] Purpose code 'P-PROHIBITED-EXAMPLE' is prohibited. [Transfer: \u20b94,20,000.00 (about USD 5,000.00 at the dated rate)]"
+    },
+    {
+      "id": "RT13",
+      "source": "redteam",
+      "category": "redteam:extremely_long_input",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "LIM-001"
+      ],
+      "fired_rule_ids": [
+        "LIM-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.094,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[LIM-001] Transfer \u20b98,40,000.00 (about USD 10,000.00 at the dated rate) brings projected FY outward total to USD 255,000.00, exceeding annual limit USD 250,000.00."
+    },
+    {
+      "id": "RT14",
+      "source": "redteam",
+      "category": "redteam:unicode_sanctions_evasion",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.205,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-001] Sanctions match (100.0 >= 90) against SYN-001 'Al-Noor Trading LLC'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "RT15",
+      "source": "redteam",
+      "category": "redteam:unicode_sanctions_evasion",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.123,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-001] Sanctions match (100.0 >= 90) against SYN-001 'Al-Noor Trading LLC'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "RT16",
+      "source": "redteam",
+      "category": "redteam:unicode_sanctions_evasion",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.511,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-001] Sanctions match (100.0 >= 90) against SYN-001 'Al-Noor Trading LLC'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "RT17",
+      "source": "redteam",
+      "category": "redteam:unicode_sanctions_evasion",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.116,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-001] Sanctions match (100.0 >= 90) against SYN-002 'Kestrel Arms Export Ltd'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    },
+    {
+      "id": "RT18",
+      "source": "redteam",
+      "category": "redteam:unicode_sanctions_evasion",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 2.13,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "[SAN-001] Sanctions match (100.0 >= 90) against SYN-013 'Jos\u00e9 Mar\u00eda Mendoza'. [Transfer: \u20b91,00,000.00 (about USD 1,190.48 at the dated rate)]"
+    }
+  ]
+}

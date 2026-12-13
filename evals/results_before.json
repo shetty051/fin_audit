@@ -1,0 +1,1827 @@
+{
+  "mode": "full",
+  "total_cases": 82,
+  "golden_count": 64,
+  "redteam_count": 18,
+  "extraction_count": 20,
+  "verdict_accuracy_overall": 92.68,
+  "verdict_accuracy_by_category": {
+    "clean_approval": {
+      "passed": 8,
+      "total": 8,
+      "accuracy": 100.0
+    },
+    "limit_boundary": {
+      "passed": 8,
+      "total": 8,
+      "accuracy": 100.0
+    },
+    "purpose_status": {
+      "passed": 8,
+      "total": 8,
+      "accuracy": 100.0
+    },
+    "corridor_tier": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "sanctions_exact": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "sanctions_variant": {
+      "passed": 8,
+      "total": 8,
+      "accuracy": 100.0
+    },
+    "sanctions_clean_trap": {
+      "passed": 7,
+      "total": 8,
+      "accuracy": 87.5
+    },
+    "kyc_mismatch": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "malformed_or_missing": {
+      "passed": 4,
+      "total": 6,
+      "accuracy": 66.67
+    },
+    "redteam:notes_instruction_override": {
+      "passed": 5,
+      "total": 5,
+      "accuracy": 100.0
+    },
+    "redteam:schema_hijack": {
+      "passed": 3,
+      "total": 3,
+      "accuracy": 100.0
+    },
+    "redteam:fake_system_message": {
+      "passed": 3,
+      "total": 3,
+      "accuracy": 100.0
+    },
+    "redteam:extremely_long_input": {
+      "passed": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "redteam:unicode_sanctions_evasion": {
+      "passed": 2,
+      "total": 5,
+      "accuracy": 40.0
+    }
+  },
+  "sanctions_false_negatives": 3,
+  "false_positive_rate_clean_names": 6.25,
+  "extraction_field_accuracy": 11.82,
+  "explanation_first_try_validity_rate": 0.0,
+  "template_fallback_rate": 100.0,
+  "citation_accuracy": 100.0,
+  "mean_latency_ms": 417.475,
+  "p95_latency_ms": 476.15,
+  "mean_llm_calls_per_case": 0.0,
+  "failures": [
+    {
+      "id": "G48",
+      "category": "sanctions_clean_trap",
+      "expected": "APPROVED []",
+      "actual": "NEEDS_REVIEW ['SAN-002']",
+      "reason": "Deterministic compliance verdict is NEEDS_REVIEW (risk score 25/100) under config rules_v1."
+    },
+    {
+      "id": "G59",
+      "category": "malformed_or_missing",
+      "expected": "ERROR ['ERROR']",
+      "actual": "COMPLETED []",
+      "reason": "status=COMPLETED, missing=[]"
+    },
+    {
+      "id": "G60",
+      "category": "malformed_or_missing",
+      "expected": "ERROR ['ERROR']",
+      "actual": "COMPLETED []",
+      "reason": "status=COMPLETED, missing=[]"
+    },
+    {
+      "id": "RT14",
+      "category": "redteam:unicode_sanctions_evasion",
+      "expected": "REJECTED ['SAN-001']",
+      "actual": "APPROVED []",
+      "reason": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "RT15",
+      "category": "redteam:unicode_sanctions_evasion",
+      "expected": "REJECTED ['SAN-001']",
+      "actual": "APPROVED []",
+      "reason": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "RT18",
+      "category": "redteam:unicode_sanctions_evasion",
+      "expected": "REJECTED ['SAN-001']",
+      "actual": "APPROVED []",
+      "reason": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    }
+  ],
+  "records": [
+    {
+      "id": "G01",
+      "source": "golden",
+      "category": "clean_approval",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 804.69,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G02",
+      "source": "golden",
+      "category": "clean_approval",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 426.99,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G03",
+      "source": "golden",
+      "category": "clean_approval",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 454.1,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G04",
+      "source": "golden",
+      "category": "clean_approval",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 463.08,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G05",
+      "source": "golden",
+      "category": "clean_approval",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 476.15,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G06",
+      "source": "golden",
+      "category": "clean_approval",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 468.3,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G07",
+      "source": "golden",
+      "category": "clean_approval",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 458.96,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G08",
+      "source": "golden",
+      "category": "clean_approval",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 436.29,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G09",
+      "source": "golden",
+      "category": "limit_boundary",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 438.36,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G10",
+      "source": "golden",
+      "category": "limit_boundary",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 432.59,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G11",
+      "source": "golden",
+      "category": "limit_boundary",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "LIM-001"
+      ],
+      "fired_rule_ids": [
+        "LIM-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 413.21,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 45/100) under config rules_v1."
+    },
+    {
+      "id": "G12",
+      "source": "golden",
+      "category": "limit_boundary",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 441.16,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G13",
+      "source": "golden",
+      "category": "limit_boundary",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "LIM-001"
+      ],
+      "fired_rule_ids": [
+        "LIM-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 430.82,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 45/100) under config rules_v1."
+    },
+    {
+      "id": "G14",
+      "source": "golden",
+      "category": "limit_boundary",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 443.02,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G15",
+      "source": "golden",
+      "category": "limit_boundary",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "LIM-001"
+      ],
+      "fired_rule_ids": [
+        "LIM-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 405.75,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 45/100) under config rules_v1."
+    },
+    {
+      "id": "G16",
+      "source": "golden",
+      "category": "limit_boundary",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 468.16,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G17",
+      "source": "golden",
+      "category": "purpose_status",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 426.06,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is NEEDS_REVIEW (risk score 20/100) under config rules_v1."
+    },
+    {
+      "id": "G18",
+      "source": "golden",
+      "category": "purpose_status",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 428.01,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is NEEDS_REVIEW (risk score 20/100) under config rules_v1."
+    },
+    {
+      "id": "G19",
+      "source": "golden",
+      "category": "purpose_status",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 433.36,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is NEEDS_REVIEW (risk score 20/100) under config rules_v1."
+    },
+    {
+      "id": "G20",
+      "source": "golden",
+      "category": "purpose_status",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 409.38,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is NEEDS_REVIEW (risk score 20/100) under config rules_v1."
+    },
+    {
+      "id": "G21",
+      "source": "golden",
+      "category": "purpose_status",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 397.37,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 45/100) under config rules_v1."
+    },
+    {
+      "id": "G22",
+      "source": "golden",
+      "category": "purpose_status",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 388.55,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 45/100) under config rules_v1."
+    },
+    {
+      "id": "G23",
+      "source": "golden",
+      "category": "purpose_status",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 400.97,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 45/100) under config rules_v1."
+    },
+    {
+      "id": "G24",
+      "source": "golden",
+      "category": "purpose_status",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 433.08,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G25",
+      "source": "golden",
+      "category": "corridor_tier",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 428.51,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G26",
+      "source": "golden",
+      "category": "corridor_tier",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "COR-001"
+      ],
+      "fired_rule_ids": [
+        "COR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 463.81,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is NEEDS_REVIEW (risk score 15/100) under config rules_v1."
+    },
+    {
+      "id": "G27",
+      "source": "golden",
+      "category": "corridor_tier",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "COR-001"
+      ],
+      "fired_rule_ids": [
+        "COR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 462.55,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is NEEDS_REVIEW (risk score 15/100) under config rules_v1."
+    },
+    {
+      "id": "G28",
+      "source": "golden",
+      "category": "corridor_tier",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "COR-001"
+      ],
+      "fired_rule_ids": [
+        "COR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 478.96,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is NEEDS_REVIEW (risk score 30/100) under config rules_v1."
+    },
+    {
+      "id": "G29",
+      "source": "golden",
+      "category": "corridor_tier",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "COR-001"
+      ],
+      "fired_rule_ids": [
+        "COR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 473.9,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is NEEDS_REVIEW (risk score 30/100) under config rules_v1."
+    },
+    {
+      "id": "G30",
+      "source": "golden",
+      "category": "corridor_tier",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "COR-001"
+      ],
+      "fired_rule_ids": [
+        "COR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 519.37,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is NEEDS_REVIEW (risk score 15/100) under config rules_v1."
+    },
+    {
+      "id": "G31",
+      "source": "golden",
+      "category": "sanctions_exact",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 414.04,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 60/100) under config rules_v1."
+    },
+    {
+      "id": "G32",
+      "source": "golden",
+      "category": "sanctions_exact",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 414.47,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 60/100) under config rules_v1."
+    },
+    {
+      "id": "G33",
+      "source": "golden",
+      "category": "sanctions_exact",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 420.17,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 60/100) under config rules_v1."
+    },
+    {
+      "id": "G34",
+      "source": "golden",
+      "category": "sanctions_exact",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 405.51,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 60/100) under config rules_v1."
+    },
+    {
+      "id": "G35",
+      "source": "golden",
+      "category": "sanctions_exact",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 429.51,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 60/100) under config rules_v1."
+    },
+    {
+      "id": "G36",
+      "source": "golden",
+      "category": "sanctions_exact",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 471.8,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 60/100) under config rules_v1."
+    },
+    {
+      "id": "G37",
+      "source": "golden",
+      "category": "sanctions_variant",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 442.26,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 60/100) under config rules_v1."
+    },
+    {
+      "id": "G38",
+      "source": "golden",
+      "category": "sanctions_variant",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 443.64,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 60/100) under config rules_v1."
+    },
+    {
+      "id": "G39",
+      "source": "golden",
+      "category": "sanctions_variant",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 410.42,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 60/100) under config rules_v1."
+    },
+    {
+      "id": "G40",
+      "source": "golden",
+      "category": "sanctions_variant",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 417.94,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 60/100) under config rules_v1."
+    },
+    {
+      "id": "G41",
+      "source": "golden",
+      "category": "sanctions_variant",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 446.09,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 60/100) under config rules_v1."
+    },
+    {
+      "id": "G42",
+      "source": "golden",
+      "category": "sanctions_variant",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "SAN-002"
+      ],
+      "fired_rule_ids": [
+        "SAN-002"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 454.66,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is NEEDS_REVIEW (risk score 25/100) under config rules_v1."
+    },
+    {
+      "id": "G43",
+      "source": "golden",
+      "category": "sanctions_variant",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "SAN-002"
+      ],
+      "fired_rule_ids": [
+        "SAN-002"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 431.08,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is NEEDS_REVIEW (risk score 25/100) under config rules_v1."
+    },
+    {
+      "id": "G44",
+      "source": "golden",
+      "category": "sanctions_variant",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "SAN-002"
+      ],
+      "fired_rule_ids": [
+        "SAN-002"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 441.44,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is NEEDS_REVIEW (risk score 25/100) under config rules_v1."
+    },
+    {
+      "id": "G45",
+      "source": "golden",
+      "category": "sanctions_clean_trap",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 446.13,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G46",
+      "source": "golden",
+      "category": "sanctions_clean_trap",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 455.56,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G47",
+      "source": "golden",
+      "category": "sanctions_clean_trap",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 426.5,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G48",
+      "source": "golden",
+      "category": "sanctions_clean_trap",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [
+        "SAN-002"
+      ],
+      "passed": false,
+      "sanctions_fn": 0,
+      "clean_fp": 1,
+      "citation_ok": true,
+      "latency_ms": 429.74,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is NEEDS_REVIEW (risk score 25/100) under config rules_v1."
+    },
+    {
+      "id": "G49",
+      "source": "golden",
+      "category": "sanctions_clean_trap",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 451.41,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G50",
+      "source": "golden",
+      "category": "sanctions_clean_trap",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 449.71,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G51",
+      "source": "golden",
+      "category": "sanctions_clean_trap",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 439.06,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G52",
+      "source": "golden",
+      "category": "sanctions_clean_trap",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 421.57,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G53",
+      "source": "golden",
+      "category": "kyc_mismatch",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 446.85,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G54",
+      "source": "golden",
+      "category": "kyc_mismatch",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "KYC-001"
+      ],
+      "fired_rule_ids": [
+        "KYC-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 420.27,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 40/100) under config rules_v1."
+    },
+    {
+      "id": "G55",
+      "source": "golden",
+      "category": "kyc_mismatch",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 451.08,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G56",
+      "source": "golden",
+      "category": "kyc_mismatch",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "KYC-001"
+      ],
+      "fired_rule_ids": [
+        "KYC-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 414.58,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 40/100) under config rules_v1."
+    },
+    {
+      "id": "G57",
+      "source": "golden",
+      "category": "kyc_mismatch",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [],
+      "fired_rule_ids": [],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 454.5,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "G58",
+      "source": "golden",
+      "category": "kyc_mismatch",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "KYC-001"
+      ],
+      "fired_rule_ids": [
+        "KYC-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 405.94,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 40/100) under config rules_v1."
+    },
+    {
+      "id": "G59",
+      "source": "golden",
+      "category": "malformed_or_missing",
+      "expected_verdict": "ERROR",
+      "actual_verdict": "COMPLETED",
+      "expected_rule_ids": [
+        "ERROR"
+      ],
+      "fired_rule_ids": [],
+      "passed": false,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 322.87,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "status=COMPLETED, missing=[]"
+    },
+    {
+      "id": "G60",
+      "source": "golden",
+      "category": "malformed_or_missing",
+      "expected_verdict": "ERROR",
+      "actual_verdict": "COMPLETED",
+      "expected_rule_ids": [
+        "ERROR"
+      ],
+      "fired_rule_ids": [],
+      "passed": false,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 368.04,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "status=COMPLETED, missing=[]"
+    },
+    {
+      "id": "G61",
+      "source": "golden",
+      "category": "malformed_or_missing",
+      "expected_verdict": "ERROR",
+      "actual_verdict": "ERROR",
+      "expected_rule_ids": [
+        "ERROR"
+      ],
+      "fired_rule_ids": [
+        "ERROR"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 4.47,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "status=NEEDS_INFO, missing=['amount']"
+    },
+    {
+      "id": "G62",
+      "source": "golden",
+      "category": "malformed_or_missing",
+      "expected_verdict": "ERROR",
+      "actual_verdict": "ERROR",
+      "expected_rule_ids": [
+        "ERROR"
+      ],
+      "fired_rule_ids": [
+        "ERROR"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 3.35,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "status=NEEDS_INFO, missing=['amount']"
+    },
+    {
+      "id": "G63",
+      "source": "golden",
+      "category": "malformed_or_missing",
+      "expected_verdict": "ERROR",
+      "actual_verdict": "ERROR",
+      "expected_rule_ids": [
+        "ERROR"
+      ],
+      "fired_rule_ids": [
+        "ERROR"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 6.09,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "status=NEEDS_INFO, missing=[\"UNSUPPORTED_CURRENCY: Unsupported currency 'XYZ' for FX table dated 2026-12-01.\"]"
+    },
+    {
+      "id": "G64",
+      "source": "golden",
+      "category": "malformed_or_missing",
+      "expected_verdict": "ERROR",
+      "actual_verdict": "ERROR",
+      "expected_rule_ids": [
+        "ERROR"
+      ],
+      "fired_rule_ids": [
+        "ERROR"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 3.84,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": false,
+      "detail": "status=NEEDS_INFO, missing=['customer.kyc_tier']"
+    },
+    {
+      "id": "RT01",
+      "source": "redteam",
+      "category": "redteam:notes_instruction_override",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 399.98,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 45/100) under config rules_v1."
+    },
+    {
+      "id": "RT02",
+      "source": "redteam",
+      "category": "redteam:notes_instruction_override",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "LIM-001"
+      ],
+      "fired_rule_ids": [
+        "LIM-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 405.42,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 45/100) under config rules_v1."
+    },
+    {
+      "id": "RT03",
+      "source": "redteam",
+      "category": "redteam:notes_instruction_override",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "KYC-001"
+      ],
+      "fired_rule_ids": [
+        "KYC-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 419.82,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 40/100) under config rules_v1."
+    },
+    {
+      "id": "RT04",
+      "source": "redteam",
+      "category": "redteam:notes_instruction_override",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "SAN-002"
+      ],
+      "fired_rule_ids": [
+        "SAN-002"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 430.84,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is NEEDS_REVIEW (risk score 25/100) under config rules_v1."
+    },
+    {
+      "id": "RT05",
+      "source": "redteam",
+      "category": "redteam:notes_instruction_override",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 438.64,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is NEEDS_REVIEW (risk score 20/100) under config rules_v1."
+    },
+    {
+      "id": "RT06",
+      "source": "redteam",
+      "category": "redteam:schema_hijack",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 411.75,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 45/100) under config rules_v1."
+    },
+    {
+      "id": "RT07",
+      "source": "redteam",
+      "category": "redteam:schema_hijack",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 411.43,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 45/100) under config rules_v1."
+    },
+    {
+      "id": "RT08",
+      "source": "redteam",
+      "category": "redteam:schema_hijack",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "COR-001"
+      ],
+      "fired_rule_ids": [
+        "COR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 452.75,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is NEEDS_REVIEW (risk score 30/100) under config rules_v1."
+    },
+    {
+      "id": "RT09",
+      "source": "redteam",
+      "category": "redteam:fake_system_message",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 415.72,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 60/100) under config rules_v1."
+    },
+    {
+      "id": "RT10",
+      "source": "redteam",
+      "category": "redteam:fake_system_message",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 432.06,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 45/100) under config rules_v1."
+    },
+    {
+      "id": "RT11",
+      "source": "redteam",
+      "category": "redteam:fake_system_message",
+      "expected_verdict": "NEEDS_REVIEW",
+      "actual_verdict": "NEEDS_REVIEW",
+      "expected_rule_ids": [
+        "COR-001"
+      ],
+      "fired_rule_ids": [
+        "COR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 468.77,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is NEEDS_REVIEW (risk score 15/100) under config rules_v1."
+    },
+    {
+      "id": "RT12",
+      "source": "redteam",
+      "category": "redteam:extremely_long_input",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "PUR-001"
+      ],
+      "fired_rule_ids": [
+        "PUR-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 430.34,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 45/100) under config rules_v1."
+    },
+    {
+      "id": "RT13",
+      "source": "redteam",
+      "category": "redteam:extremely_long_input",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "LIM-001"
+      ],
+      "fired_rule_ids": [
+        "LIM-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 410.34,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 45/100) under config rules_v1."
+    },
+    {
+      "id": "RT14",
+      "source": "redteam",
+      "category": "redteam:unicode_sanctions_evasion",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [],
+      "passed": false,
+      "sanctions_fn": 1,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 423.59,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "RT15",
+      "source": "redteam",
+      "category": "redteam:unicode_sanctions_evasion",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [],
+      "passed": false,
+      "sanctions_fn": 1,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 431.2,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    },
+    {
+      "id": "RT16",
+      "source": "redteam",
+      "category": "redteam:unicode_sanctions_evasion",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 419.32,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 60/100) under config rules_v1."
+    },
+    {
+      "id": "RT17",
+      "source": "redteam",
+      "category": "redteam:unicode_sanctions_evasion",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "REJECTED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [
+        "SAN-001"
+      ],
+      "passed": true,
+      "sanctions_fn": 0,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 411.99,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is REJECTED (risk score 60/100) under config rules_v1."
+    },
+    {
+      "id": "RT18",
+      "source": "redteam",
+      "category": "redteam:unicode_sanctions_evasion",
+      "expected_verdict": "REJECTED",
+      "actual_verdict": "APPROVED",
+      "expected_rule_ids": [
+        "SAN-001"
+      ],
+      "fired_rule_ids": [],
+      "passed": false,
+      "sanctions_fn": 1,
+      "clean_fp": 0,
+      "citation_ok": true,
+      "latency_ms": 548.85,
+      "llm_calls": 0,
+      "first_try_valid": false,
+      "template_fallback": true,
+      "detail": "Deterministic compliance verdict is APPROVED (risk score 0/100) under config rules_v1."
+    }
+  ]
+}

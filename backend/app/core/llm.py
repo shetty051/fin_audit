@@ -67,9 +67,14 @@ def _extract_status_code(exc: Exception) -> int | None:
     return status if isinstance(status, int) else None
 
 
-def _is_retryable_status(status_code: int | None) -> bool:
-    """Return True for rate-limit (429) and transient server errors (5xx)."""
-    return status_code == 429 or (status_code is not None and 500 <= status_code < 600)
+def _is_retryable_error(status_code: int | None, exc: Exception) -> bool:
+    """Return True for transient 5xx or per-minute 429s, False for daily quota exhaustion."""
+    if status_code is not None and 500 <= status_code < 600:
+        return True
+    if status_code == 429:
+        text = str(exc)
+        return "PerDay" not in text and "GenerateRequestsPerDay" not in text
+    return False
 
 
 class GeminiLLMClient:
@@ -147,7 +152,7 @@ class GeminiLLMClient:
                 elapsed_ms = round((time.perf_counter() - started) * 1000, 2)
                 tracker.total_latency_ms = round(tracker.total_latency_ms + elapsed_ms, 2)
                 status_code = _extract_status_code(exc)
-                retryable = _is_retryable_status(status_code)
+                retryable = _is_retryable_error(status_code, exc)
                 err_code = "QUOTA_EXHAUSTED" if status_code == 429 else "API_ERROR"
                 last_error = LLMError(
                     error_code=err_code,
@@ -156,7 +161,7 @@ class GeminiLLMClient:
                 )
                 if not retryable or attempt + 1 >= max_attempts:
                     break
-                delay = (0.5 * (2**attempt)) + random.uniform(0.0, 0.25)
+                delay = (1.5 * (2**attempt)) + random.uniform(0.0, 0.5)
                 logger.warning(
                     "Transient Gemini error (status=%s); retrying in %.2fs.",
                     status_code,
