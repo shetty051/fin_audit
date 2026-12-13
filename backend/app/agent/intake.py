@@ -35,10 +35,11 @@ def router_node(
     raw_input = state["raw_input"].strip()
     try:
         parsed = json.loads(raw_input)
-        if isinstance(parsed, dict) and "amount" in parsed and "beneficiary" in parsed:
+        if isinstance(parsed, dict):
             return {"mode": "audit"}
     except json.JSONDecodeError:
-        pass
+        if raw_input.startswith(("{", "[")):
+            return {"mode": "audit"}
 
     prompt = (
         "Classify the user input as either 'audit' (evaluating a specific remittance transfer) "
@@ -99,7 +100,12 @@ def intake_node(
                     "request": None,
                 }
     except json.JSONDecodeError:
-        pass
+        if raw_input.startswith(("{", "[")):
+            return {
+                "status": "NEEDS_INFO",
+                "missing_fields": ["valid_json_object"],
+                "request": None,
+            }
 
     prompt = (
         "Extract a remittance transfer request from the plain-English text below.\n"

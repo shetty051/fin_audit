@@ -106,6 +106,36 @@ def test_quota_exhausted_returns_typed_error_after_retries() -> None:
     assert res.error.error_code == "QUOTA_EXHAUSTED"
 
 
+def test_daily_quota_429_does_not_waste_retries() -> None:
+    attempts = {"n": 0}
+    sleeps: list[float] = []
+
+    class FakeModels:
+        def generate_content(self, *, model, contents, config):
+            attempts["n"] += 1
+            raise errors.APIError(
+                429,
+                {
+                    "error": {
+                        "message": "GenerateRequestsPerDayPerProjectPerModel-FreeTier exceeded"
+                    }
+                },
+            )
+
+    llm = GeminiLLMClient(
+        settings=_settings(llm_max_retries=2),
+        sleep_fn=sleeps.append,
+        client=SimpleNamespace(models=FakeModels()),
+    )
+    res = llm.generate_structured("daily cap", _DemoSchema)
+
+    assert res.ok is False
+    assert res.error is not None
+    assert res.error.error_code == "QUOTA_EXHAUSTED"
+    assert attempts["n"] == 1
+    assert sleeps == []
+
+
 def test_per_run_call_budget_stops_further_calls() -> None:
     class FakeModels:
         def generate_content(self, *, model, contents, config):

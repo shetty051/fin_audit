@@ -39,6 +39,37 @@ _LEGAL_SUFFIXES = frozenset(
     }
 )
 
+# Map common Cyrillic/Greek confusable homoglyphs to Latin equivalents before ASCII cleanup.
+_HOMOGLYPH_MAP = str.maketrans(
+    {
+        "а": "a",
+        "е": "e",
+        "і": "i",
+        "ј": "j",
+        "к": "k",
+        "м": "m",
+        "о": "o",
+        "р": "p",
+        "с": "c",
+        "т": "t",
+        "у": "y",
+        "х": "x",
+        "ѕ": "s",
+        "α": "a",
+        "β": "b",
+        "ε": "e",
+        "ι": "i",
+        "κ": "k",
+        "μ": "m",
+        "ν": "n",
+        "ο": "o",
+        "ρ": "p",
+        "τ": "t",
+        "υ": "u",
+        "χ": "x",
+    }
+)
+
 
 @dataclass(frozen=True)
 class WatchlistEntry:
@@ -63,10 +94,14 @@ class SanctionsMatch:
 
 
 def normalize_name(name: str) -> str:
-    """Normalize a name via NFKD diacritic removal, casefold, suffix removal, and token sort."""
-    decomposed = unicodedata.normalize("NFKD", name)
+    """Normalize a name: strip invisible chars, fold homoglyphs/diacritics, drop suffixes, sort."""
+    # Strip invisible format characters (zero-width spaces/joiners, BOM, bidi overrides) first
+    # so they cannot split words into separate tokens.
+    visible_only = "".join(ch for ch in name if unicodedata.category(ch) != "Cf")
+    compat = unicodedata.normalize("NFKC", visible_only).casefold().translate(_HOMOGLYPH_MAP)
+    decomposed = unicodedata.normalize("NFKD", compat)
     ascii_folded = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
-    cleaned = re.sub(r"[^a-z0-9]+", " ", ascii_folded.casefold()).strip()
+    cleaned = re.sub(r"[^a-z0-9]+", " ", ascii_folded).strip()
     if not cleaned:
         return ""
 
@@ -99,6 +134,24 @@ def load_watchlist(csv_path: Path | None = None) -> list[WatchlistEntry]:
     return entries
 
 
+def _score_normalized_pair(norm_query: str, norm_entry: str) -> float:
+    """Score two normalized names while dampening shared-surname false positives."""
+    base = float(fuzz.token_sort_ratio(norm_query, norm_entry))
+    q_tokens = norm_query.split()
+    e_tokens = norm_entry.split()
+    shared = set(q_tokens) & set(e_tokens)
+    if not shared:
+        return base
+
+    q_diff = [t for t in q_tokens if t not in shared]
+    e_diff = [t for t in e_tokens if t not in shared]
+    if q_diff and e_diff:
+        diff_score = float(fuzz.token_sort_ratio(" ".join(q_diff), " ".join(e_diff)))
+        if diff_score < 55.0:
+            return (0.65 * base) + (0.35 * diff_score)
+    return base
+
+
 def screen_name(query_name: str, watchlist: list[WatchlistEntry]) -> SanctionsMatch:
     """Return the highest RapidFuzz token-sort score for query_name against watchlist."""
     normalized_query = normalize_name(query_name)
@@ -113,7 +166,7 @@ def screen_name(query_name: str, watchlist: list[WatchlistEntry]) -> SanctionsMa
     best_score = -1.0
     best_entry: WatchlistEntry | None = None
     for entry in watchlist:
-        score = float(fuzz.token_sort_ratio(normalized_query, entry.normalized_name))
+        score = _score_normalized_pair(normalized_query, entry.normalized_name)
         if score > best_score:
             best_score = score
             best_entry = entry

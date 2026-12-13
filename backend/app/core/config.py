@@ -10,7 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -213,6 +213,24 @@ class Settings(BaseSettings):
         default=False,
         description="Enable external MCP tool adapters for the investigation agent.",
     )
+
+    @field_validator(
+        "data_dir",
+        "config_dir",
+        "policies_dir",
+        "thresholds_file_path",
+        "purpose_codes_file_path",
+        "sanctions_list_path",
+        "sqlite_db_path",
+        "chroma_persist_dir",
+        "bm25_index_path",
+        "flashrank_cache_dir",
+        mode="after",
+    )
+    @classmethod
+    def _resolve_relative_to_backend(cls, value: Path) -> Path:
+        """Resolve relative env paths against BACKEND_DIR so CWD does not break lookups."""
+        return value if value.is_absolute() else (BACKEND_DIR / value)
 
 
 @lru_cache(maxsize=1)
