@@ -201,6 +201,8 @@ def test_all_api_endpoints_and_validation_errors(tmp_path: Path) -> None:
 
         r_det = client.get("/v1/cases/API-REV-1", headers=READ_HEADERS)
         assert r_det.status_code == 200 and r_det.json()["request_id"] == "API-REV-1"
+        assert len(r_det.json()["decision"]["results"]) >= 5
+        assert r_det.json()["citations"][0]["text"]
         assert client.get("/v1/cases/DOES-NOT-EXIST", headers=READ_HEADERS).status_code == 404
 
         r_bad_rev = client.post(

@@ -21,6 +21,7 @@ from app.core.config import BACKEND_DIR, Settings
 from app.core.llm import get_daily_llm_calls
 from app.db.models import Case
 from app.db.session import session_scope
+from app.rag.retrieval import get_rule
 from app.services.audit_log import ChainVerificationResult, verify_chain
 from app.services.pdf_export import generate_case_pdf
 from app.services.review import ReviewResult, find_case, review_case
@@ -106,10 +107,25 @@ def get_case_detail(request: Request, case_ref: str) -> CaseDetailResponse:
             ) from exc
 
         base = _to_summary(row)
+        decision = json.loads(row.decision_json) if row.decision_json else {}
+        citations: list[dict[str, Any]] = []
+        for rid in base.rule_ids:
+            hit = get_rule(rid, settings=settings)
+            if hit is not None:
+                citations.append(
+                    {
+                        "rule_id": hit.rule_id,
+                        "doc": hit.doc,
+                        "title": hit.title,
+                        "text": hit.text,
+                    }
+                )
         return CaseDetailResponse(
             **base.model_dump(),
             request=json.loads(row.request_json),
+            decision=decision,
             explanation=json.loads(row.explanation_json),
+            citations=citations,
             trace=json.loads(row.trace_json),
             review_reason=row.review_reason,
             reviewed_at=row.reviewed_at,

@@ -88,6 +88,7 @@ class Case(Base):
     rule_ids_json: Mapped[str] = mapped_column(Text, nullable=False)
     tier: Mapped[str] = mapped_column(String(16), index=True, nullable=False)
     explanation_json: Mapped[str] = mapped_column(Text, nullable=False)
+    decision_json: Mapped[str | None] = mapped_column(Text, nullable=True)
     explanation_source: Mapped[str] = mapped_column(String(32), nullable=False)
     trace_json: Mapped[str] = mapped_column(Text, nullable=False)
     llm_calls: Mapped[int] = mapped_column(Integer, default=0, nullable=False)

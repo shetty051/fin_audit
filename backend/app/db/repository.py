@@ -137,6 +137,7 @@ def save_audit_records(
         rule_ids_json=json.dumps(rule_ids),
         tier=tier,
         explanation_json=json.dumps(explanation),
+        decision_json=json.dumps(decision),
         explanation_source=explanation_source,
         trace_json=json.dumps(trace),
         llm_calls=llm_calls,

@@ -82,10 +82,12 @@ class CaseListResponse(BaseModel):
 
 
 class CaseDetailResponse(CaseSummaryItem):
-    """Full persisted case record including request, explanation, trace, and review notes."""
+    """Full persisted case record including request, decision, citations, and review notes."""
 
     request: dict[str, Any]
+    decision: dict[str, Any] = Field(default_factory=dict)
     explanation: dict[str, Any]
+    citations: list[dict[str, Any]] = Field(default_factory=list)
     trace: list[dict[str, Any]]
     review_reason: str | None = None
     reviewed_at: datetime | None = None
